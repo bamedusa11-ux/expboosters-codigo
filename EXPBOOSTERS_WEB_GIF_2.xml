@@ -344,7 +344,7 @@ html {
     /* PANTALLA COMPLETA — escritorio: pagina por pagina con zoom/pan (copiado del lector de Minus).
        screen = scroll vertical, frame = recorta, canvas = translate + scale */
     .eb-frame, .eb-canvas { display: contents; }
-    .eb-zoom, .eb-strip, .eb-fsbar { display: none; }
+    .eb-zoom, .eb-strip, .eb-fsbar, .eb-taptoread { display: none; }
     .eb-reader:fullscreen .eb-screen,
     .eb-reader:-webkit-full-screen .eb-screen {
       min-height: 0;
@@ -434,6 +434,32 @@ html {
       transform: translateY(100%);
       transition: transform 0.2s ease;
     }
+    .eb-reader.eb-tira:fullscreen .eb-taptoread,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-taptoread {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      position: absolute;
+      z-index: 5;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-height: 46px;
+      max-width: calc(100vw - 48px);
+      padding: 0 18px;
+      border: 2px solid var(--color-energia);
+      border-radius: 999px;
+      background: var(--fondo-panel);
+      color: var(--color-oro);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .eb-taptoread svg { width: 20px; height: 20px; fill: none; stroke: var(--color-fuego); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .eb-reader.eb-tira.eb-leyendo:fullscreen .eb-taptoread,
+    .eb-reader.eb-tira.eb-leyendo:-webkit-full-screen .eb-taptoread { display: none; }
     .eb-reader.eb-tira:fullscreen .eb-fsbar.eb-visible,
     .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar.eb-visible { transform: none; }
     .eb-bar {
@@ -2574,6 +2600,12 @@ html {
         box.appendChild(tira);
         box.appendChild(fsBar);
 
+        var pildora = document.createElement('button');
+        pildora.type = 'button';
+        pildora.className = 'eb-taptoread';
+        pildora.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V10 5.5a1.5 1.5 0 0 1 3 0V10 7a1.5 1.5 0 0 1 3 0v8.2l1.2-1.5a1.7 1.7 0 0 1 2.7 2l-3.6 5A3 3 0 0 1 15.9 22h-4.2a4 4 0 0 1-3.1-1.5L5.2 16a1.8 1.8 0 0 1 2.8-2.2L10 16V11a1 1 0 0 0-2 0Z"/></svg>Toca para leer';
+        box.appendChild(pildora);
+
         // ---- zoom / pan (escritorio) ----
         var zoom = ZMIN, panX = 0, panY = 0, panning = false, lastX = 0, lastY = 0, panId = null;
 
@@ -2687,17 +2719,28 @@ html {
         };
 
         // Toque corto sobre la tira muestra/oculta los botones (como Minus)
-        var toque = null;
+        var toque = null, punteros = 0;
+        function empezarLectura() {
+          box.classList.add('eb-leyendo');
+          fsBar.classList.remove('eb-visible');
+        }
         tira.addEventListener('pointerdown', function(e) {
-          toque = { x: e.clientX, y: e.clientY, t: Date.now() };
+          punteros++;
+          toque = (punteros === 1) ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
         });
-        tira.addEventListener('pointerup', function(e) {
-          if (!toque) return;
-          var corto = Date.now() - toque.t < 500 && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 10;
+        function finToque(e, cancelado) {
+          if (punteros > 0) punteros--;
+          var tq = toque;
           toque = null;
-          if (corto) fsBar.classList.toggle('eb-visible');
-        });
-        tira.addEventListener('pointercancel', function() { toque = null; });
+          if (cancelado || !tq || punteros > 0) return;
+          if (Date.now() - tq.t < 500 && Math.hypot(e.clientX - tq.x, e.clientY - tq.y) < 10) {
+            if (!box.classList.contains('eb-leyendo')) empezarLectura();
+            else fsBar.classList.toggle('eb-visible');
+          }
+        }
+        tira.addEventListener('pointerup', function(e) { finToque(e, false); });
+        tira.addEventListener('pointercancel', function(e) { finToque(e, true); });
+        pildora.onclick = empezarLectura;
 
         function salirFS() {
           if (document.exitFullscreen) document.exitFullscreen();
@@ -2723,7 +2766,9 @@ html {
           if (fs) { salirFS(); return; }
           var movil = esMovil();
           box.classList.toggle('eb-tira', movil);
-          fsBar.classList.remove('eb-visible');
+          fsBar.classList.add('eb-visible');
+          box.classList.remove('eb-leyendo');
+          punteros = 0; toque = null;
           if (movil) {
             urlActual = window.location.pathname;
             llenarTira(paginas);
@@ -2806,69 +2851,6 @@ html {
     if (document.fullscreenElement || document.webkitFullscreenElement) return true;
     return !!(el && el.closest && el.closest('.eb-nosound, .eb-bar, .eb-fsbar, .eb-yt-box'));
   };
-})();
-(function() {
-  var AUDIO_URL = 'https://res.cloudinary.com/igbx4aum/video/upload/v1795984237/seleccion_de_mono_kof.wav';
-  var GANANCIA = 0.15; // Sube o baja entre 0.05 y 1.0
-
-  var ctx = null;
-  var bufferListo = null;
-  var cargando = false;
-
-  function obtenerContexto() {
-    var AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!ctx) ctx = new AudioCtx();
-    if (ctx.state === 'suspended') {
-      ctx.resume().catch(function() {});
-    }
-    return ctx;
-  }
-
-  function cargarBuffer(contexto, alTerminar) {
-    if (bufferListo) {
-      if (alTerminar) alTerminar(bufferListo);
-      return;
-    }
-    if (cargando) return;
-    cargando = true;
-    fetch(AUDIO_URL)
-      .then(function(resp) { return resp.arrayBuffer(); })
-      .then(function(arr) { return contexto.decodeAudioData(arr); })
-      .then(function(decoded) {
-        bufferListo = decoded;
-        cargando = false;
-        if (alTerminar) alTerminar(bufferListo);
-      })
-      .catch(function() {
-        cargando = false;
-      });
-  }
-
-  function reproducirBuffer(contexto, buf) {
-    try {
-      var fuente = contexto.createBufferSource();
-      var ganancia = contexto.createGain();
-      fuente.buffer = buf;
-      ganancia.gain.value = GANANCIA;
-      fuente.connect(ganancia);
-      ganancia.connect(contexto.destination);
-      fuente.start(0);
-    } catch (e) {}
-  }
-
-  document.addEventListener('click', function(ev) {
-    if (window.ebSinSonido(ev.target)) return;
-    var enlace = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
-    if (enlace && enlace.getAttribute('href') && enlace.getAttribute('href') !== '#') {
-      return;
-    }
-    var contexto = obtenerContexto();
-    if (!contexto) return;
-    cargarBuffer(contexto, function(buf) {
-      reproducirBuffer(contexto, buf);
-    });
-  });
 })();
 //]]>
 </script>
@@ -2993,14 +2975,17 @@ html {
 
     // 1. Solo cursor encima (mouseover): reproduce mover_mono_kof.wav
     document.addEventListener('mouseover', function(ev) {
-      var target = ev.target;
-      if (!target || target === document || target === document.documentElement) return;
+      // Solo suena al entrar a un boton, enlace o capitulo (no al mover el mouse sobre fondos o textos)
+      var origen = ev.target;
+      var target = origen && origen.closest ? origen.closest('a[href], button, [role="button"], .eb-card') : null;
+      if (!target) { ultimoHoverEl = null; return; }
       if (esSiguienteOAnterior(target)) return;
 
       var ahora = Date.now();
       // Evita disparar hover justo al hacer clic/seleccionar
       if (ahora - ultimoClickTs < 250) return;
-      if (target === ultimoHoverEl && (ahora - ultimoHoverTs) < 150) return;
+      // Un solo sonido por elemento mientras el mouse siga encima; y no en barridos rapidos
+      if (target === ultimoHoverEl || (ahora - ultimoHoverTs) < 120) return;
 
       ultimoHoverEl = target;
       ultimoHoverTs = ahora;
