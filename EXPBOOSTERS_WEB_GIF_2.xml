@@ -5,6 +5,7 @@
   <meta content='width=device-width, initial-scale=1' name='viewport'/>
   <title><data:view.title.escaped/></title>
   <b:include data='blog' name='all-head-content'/>
+  <link href='https://fonts.googleapis.com/css2?family=Anton&amp;family=Russo+One&amp;display=swap' rel='stylesheet'/>
 
   <b:skin><![CDATA[
     /* =====================================================================
@@ -115,8 +116,8 @@ html {
       font-size: 13px;
       border-radius: 4px;
       cursor: pointer;
-    flex: 1 1 160px;
-  max-width: 240px;
+    flex: 1 1 120px;
+  max-width: 200px;
   text-align: center;
 }
     .eb-menu-btn:hover {
@@ -572,6 +573,86 @@ html {
       background: var(--color-fuego);
       color: #ffffff;
     }
+
+    /* HOME: TITULOS ESTILO CAPCOM / MARVEL VS CAPCOM 2 (Anton, cursiva, degradado dorado-fuego) */
+    html { scroll-behavior: smooth; }
+    .eb-capcom {
+      display: inline-block;
+      font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 30px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      padding-right: 6px;
+      transform: skewX(-6deg);
+      background: linear-gradient(180deg, #fff7c2 0%, #ffd000 42%, #ff6a00 58%, #e63900 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px #3a0f00;
+      filter: drop-shadow(3px 3px 0 #000000);
+    }
+    .eb-capcom-xl { font-size: clamp(44px, 9vw, 92px); margin-bottom: 6px; }
+    .eb-subtitulo {
+      font-family: 'Russo One', 'Trebuchet MS', sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-oro);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .eb-home { display: block; }
+    .eb-hero { text-align: center; }
+    .eb-hero-texto { max-width: 720px; margin: 0 auto; color: var(--texto-gris); }
+    .eb-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .eb-home .eb-box p { margin-bottom: 10px; color: var(--texto-blanco); }
+    #eb-contacto, #eb-acerca, #eb-creador { scroll-margin-top: 90px; }
+    .eb-datos, .eb-contacto-lista { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+    .eb-datos li, .eb-contacto-lista li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--fondo-tarjeta);
+      border: 1px solid var(--borde-metal);
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .eb-datos strong, .eb-contacto-lista strong {
+      font-family: 'Russo One', 'Trebuchet MS', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: var(--color-oro);
+    }
+    .eb-contacto-lista a { color: var(--color-energia); font-weight: 800; }
+    .eb-contacto-lista a:hover { color: var(--color-oro); }
+    .eb-creador-fila { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .eb-avatar {
+      flex: 0 0 auto;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 3px solid var(--color-oro);
+      background: linear-gradient(135deg, var(--color-fuego), var(--color-energia));
+      font-family: 'Anton', 'Impact', sans-serif;
+      font-size: 30px;
+      font-style: italic;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px var(--fondo-panel), 0 6px 16px rgba(0, 0, 0, 0.6);
+    }
+    .eb-home .eb-nombre { font-family: 'Russo One', 'Trebuchet MS', sans-serif; font-size: 18px; color: var(--color-oro) !important; margin-bottom: 2px; }
+    .eb-home .eb-rol { text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; color: var(--texto-gris) !important; margin-bottom: 0; }
+    @media (max-width: 850px) {
+      .eb-about-grid { grid-template-columns: 1fr; }
+    }
   ]]></b:skin>
   <b:if cond='data:view.isHomepage'>
     <style type='text/css'>
@@ -653,6 +734,7 @@ html {
         <a class='eb-menu-btn' href='#' id='eb-link-cap'>Capítulos</a>
         <a class='eb-menu-btn' href='#' id='eb-link-gal'>Galería de Arte</a>
         <a class='eb-menu-btn' href='#' id='eb-link-ext'>Extras</a>
+        <a class='eb-menu-btn' href='#eb-contacto' id='eb-link-contacto'>Contacto</a>
       </nav>
     </div>
   </header>
@@ -663,14 +745,66 @@ html {
       <div class='eb-box-head'>
         <span class='eb-box-title'>Selección de Capítulos</span>
         <span>
-          <button class='eb-nav-arrow eb-nosound' id='eb-btn-prev' type='button'>&#9664;</button>
-          <button class='eb-nav-arrow eb-nosound' id='eb-btn-next' type='button'>&#9654;</button>
+          <button class='eb-nav-arrow eb-solo-click' id='eb-btn-prev' type='button'>&#9664;</button>
+          <button class='eb-nav-arrow eb-solo-click' id='eb-btn-next' type='button'>&#9654;</button>
         </span>
       </div>
       <div class='eb-track' id='eb-carousel'>
         <span style='color:#9bc5d6;font-size:13px;'>Buscando capítulos...</span>
       </div>
     </div>
+
+    <b:if cond='data:view.isHomepage'>
+    <!-- EB-HOME-INICIO -->
+    <section class='eb-home'>
+
+      <div class='eb-box eb-hero'>
+        <h2 class='eb-capcom eb-capcom-xl'>EXPBOOSTERS</h2>
+        <p class='eb-subtitulo'>Manga &#9679; Batallas &#9679; Comunidad</p>
+        <p class='eb-hero-texto'>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Elige un capítulo del carrusel y empieza a leer.</p>
+      </div>
+
+      <div class='eb-about-grid'>
+        <div class='eb-box' id='eb-acerca'>
+          <h3 class='eb-capcom'>Acerca de Expboosters</h3>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero. Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+          <p>Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta. Mauris massa. Vestibulum lacinia arcu eget nulla. Class aptent taciti sociosqu ad litora torquent per conubia nostra.</p>
+          <ul class='eb-datos'>
+            <li><strong>Género</strong><span>Acción / Peleas</span></li>
+            <li><strong>Estado</strong><span>En publicación</span></li>
+            <li><strong>Capítulos</strong><span>00 y contando</span></li>
+            <li><strong>Desde</strong><span>2026</span></li>
+          </ul>
+        </div>
+
+        <div class='eb-box' id='eb-creador'>
+          <h3 class='eb-capcom'>Acerca de su creador</h3>
+          <div class='eb-creador-fila'>
+            <div class='eb-avatar' aria-hidden='true'>EX</div>
+            <div>
+              <p class='eb-nombre'>Nombre del Creador</p>
+              <p class='eb-rol'>Autor &amp; Ilustrador</p>
+            </div>
+          </div>
+          <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur sodales ligula in libero. Sed dignissim lacinia nunc. Curabitur tortor. Pellentesque nibh. Aenean quam. In scelerisque sem at dolor.</p>
+          <p>Maecenas mattis. Sed convallis tristique sem. Proin ut ligula vel nunc egestas porttitor. Morbi lectus risus, iaculis vel, suscipit quis, luctus non, massa.</p>
+        </div>
+      </div>
+
+      <div class='eb-box' id='eb-contacto'>
+        <h3 class='eb-capcom'>Contacto</h3>
+        <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Escríbenos para colaboraciones, comentarios o prensa.</p>
+        <ul class='eb-contacto-lista'>
+          <li><strong>Correo</strong><a href='mailto:contacto@ejemplo.com'>contacto@ejemplo.com</a></li>
+          <li><strong>Instagram</strong><a href='#'>@expboosters</a></li>
+          <li><strong>YouTube</strong><a href='#'>/expboosters</a></li>
+          <li><strong>Ubicación</strong><span>Ciudad, País</span></li>
+        </ul>
+      </div>
+
+    </section>
+    <!-- EB-HOME-FIN -->
+    </b:if>
 
     <div class='eb-layout'>
       <main>
@@ -2285,6 +2419,8 @@ html {
     var lCap = document.getElementById('eb-link-cap');
     var lGal = document.getElementById('eb-link-gal');
     var lExt = document.getElementById('eb-link-ext');
+    var lCon = document.getElementById('eb-link-contacto');
+    if (lCon) lCon.href = base + '/#eb-contacto';
     if (lCap) lCap.href = base + '/search/label/Capitulo?max-results=100';
     if (lGal) lGal.href = base + '/search/label/Arte?max-results=100';
     if (lExt) lExt.href = base + '/search/label/Extras?max-results=100';
@@ -2544,7 +2680,7 @@ html {
 
         var bFull = document.createElement('button');
         bFull.type = 'button';
-        bFull.className = 'eb-rbtn eb-nosound';
+        bFull.className = 'eb-rbtn eb-solo-click';
         bFull.innerHTML = 'Pantalla completa';
 
         if (paginas.length > 1) {
@@ -2846,10 +2982,13 @@ html {
 (function() {
   // Interruptor global de sonidos (boton "Sonidos") + zonas siempre en silencio
   try { window.ebSonidoActivo = localStorage.getItem('eb-sonidos') !== 'off'; } catch (e) { window.ebSonidoActivo = true; }
-  window.ebSinSonido = function(el) {
+  // tipo: 'hover' o 'click'. .eb-solo-click = sin sonido al pasar el mouse, pero si al hacer clic.
+  window.ebSinSonido = function(el, tipo) {
     if (!window.ebSonidoActivo) return true;
     if (document.fullscreenElement || document.webkitFullscreenElement) return true;
-    return !!(el && el.closest && el.closest('.eb-nosound, .eb-bar, .eb-fsbar, .eb-yt-box'));
+    if (!el || !el.closest) return false;
+    if (el.closest('.eb-solo-click')) return tipo === 'hover';
+    return !!el.closest('.eb-nosound, .eb-bar, .eb-fsbar, .eb-yt-box');
   };
 })();
 //]]>
@@ -2943,34 +3082,9 @@ html {
       } catch (e) {}
     }
 
-    // Excluye botones de "Siguiente" y "Anterior"
-    function esSiguienteOAnterior(el) {
-      if (!el || el.nodeType !== 1) return false;
-      if (window.ebSinSonido && window.ebSinSonido(el)) return true;
-      var objetivo = el.closest
-        ? el.closest('button, a, [role="button"], #eb-btn-prev, #eb-btn-next, .eb-rbtn')
-        : el;
-      var ref = objetivo || el;
-      if (el.closest && el.closest('.eb-nosound')) return true;
-
-      var id = (ref.id || '').toLowerCase();
-      if (id === 'eb-btn-prev' || id === 'eb-btn-next' || id.indexOf('prev') !== -1 || id.indexOf('next') !== -1) {
-        return true;
-      }
-      if (ref.classList && ref.classList.contains('eb-rbtn')) {
-        return true;
-      }
-
-      var txt = (ref.textContent || ref.getAttribute('aria-label') || ref.getAttribute('title') || '')
-        .toLowerCase()
-        .normalize('NFD')
-        .replace(/[\u0300-\u036f]/g, '')
-        .trim();
-
-      if (txt === 'siguiente' || txt === 'anterior' || txt === 'next' || txt === 'prev' || txt === 'previous') {
-        return true;
-      }
-      return false;
+    // Silencio segun la regla central (window.ebSinSonido, definida arriba)
+    function esSiguienteOAnterior(el, tipo) {
+      return !!(window.ebSinSonido && window.ebSinSonido(el, tipo));
     }
 
     // 1. Solo cursor encima (mouseover): reproduce mover_mono_kof.wav
@@ -2979,7 +3093,7 @@ html {
       var origen = ev.target;
       var target = origen && origen.closest ? origen.closest('a[href], button, [role="button"], .eb-card') : null;
       if (!target) { ultimoHoverEl = null; return; }
-      if (esSiguienteOAnterior(target)) return;
+      if (esSiguienteOAnterior(target, 'hover')) return;
 
       var ahora = Date.now();
       // Evita disparar hover justo al hacer clic/seleccionar
@@ -2996,15 +3110,31 @@ html {
     // 2. Solo selección (click): corta el hover y reproduce seleccion_de_mono_kof.wav
     document.addEventListener('click', function(ev) {
       asegurarBuffers();
-      if (esSiguienteOAnterior(ev.target)) return;
+      if (esSiguienteOAnterior(ev.target, 'click')) return;
       ultimoClickTs = Date.now();
       reproducirExclusivo('seleccion');
+      retrasarEnlace(ev);
     }, true);
+
+    // Si el clic abre otra pagina, espera a que termine el sonido para que no se corte
+    function retrasarEnlace(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a || ev.defaultPrevented) return;
+      if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(href)) return;
+      if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var dur = bufSeleccion ? bufSeleccion.duration : 0;
+      if (!fuenteActiva || !dur) return; // no esta sonando: navegar normal
+      ev.preventDefault();
+      var destino = a.href;
+      setTimeout(function() { window.location.href = destino; }, Math.min(dur, 2) * 1000 + 50);
+    }
 
     // 3. Si el usuario arrastra y selecciona texto sin haber hecho clic simple
     document.addEventListener('mouseup', function(ev) {
       asegurarBuffers();
-      if (esSiguienteOAnterior(ev.target)) return;
+      if (esSiguienteOAnterior(ev.target, 'click')) return;
       var ahora = Date.now();
       if (ahora - ultimoClickTs < 120) return;
       var sel = window.getSelection ? String(window.getSelection()).trim() : '';
