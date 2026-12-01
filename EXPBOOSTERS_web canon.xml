@@ -1,0 +1,3189 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE html>
+<html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
+<head>
+  <meta content='width=device-width, initial-scale=1' name='viewport'/>
+  <title><data:view.title.escaped/></title>
+  <b:include data='blog' name='all-head-content'/>
+  <link href='https://fonts.googleapis.com/css2?family=Anton&amp;family=Russo+One&amp;display=swap' rel='stylesheet'/>
+
+  <b:skin><![CDATA[
+    /* =====================================================================
+       EXPBOOSTERS - PANEL DE EDICION GRAFICA
+       Cambia colores o pon url('TU_IMAGEN.jpg') en --imagen-fondo.
+       ===================================================================== */
+    :root {
+--fondo-web: #0a0503;
+      --imagen-fondo:
+url('https://i.ibb.co/whrQM4N9/web-patron-3-gif.gif');
+      --fondo-panel: #140804;
+      --fondo-tarjeta: #210e07;
+      --color-fuego: #e63900;
+      --color-energia: #ff6a00;
+      --color-oro: #ffd000;
+      --texto-blanco: #fff5eb;
+      --texto-gris: #d4a387;
+      --borde-metal: #7a2305;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Arial, sans-serif;
+  min-height: 100vh;
+  background-color: var(--fondo-web);
+  background-image: var(--imagen-fondo);
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  color: var(--texto-blanco);
+  line-height: 1.5;
+}
+html {
+  min-height: 100%;
+  background-color: var(--fondo-web);
+}
+
+    a { color: inherit; text-decoration: none; }
+.eb-top-in {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .header-widget img,
+    .header-image-wrapper img {
+      max-height: 52px !important;
+      width: auto !important;
+      max-width: 220px !important;
+      object-fit: contain;
+      display: block;
+    }
+
+   /* CABECERA Y MENU ARCADE */
+.eb-top {
+  background: transparent;
+  border-bottom: 3px solid var(--color-fuego);
+  padding: 14px 20px;
+}
+.eb-top-in {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
+}
+#Header1,
+.header-widget,
+.header-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  width: auto;
+  flex: 0 0 auto;
+}
+.header-widget img,
+.header-image-wrapper img {
+  margin: 0 auto !important;
+  display: block;
+}
+  
+    #Header1 h1 {
+      font-size: 28px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-oro);
+      text-shadow: 2px 2px 0 var(--color-fuego);
+    }
+    .eb-menu {
+  flex: 1 1 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+    .eb-menu-btn {
+      background: var(--fondo-tarjeta);
+      border: 2px solid var(--borde-metal);
+      color: var(--texto-blanco);
+      padding: 8px 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+      font-size: 13px;
+      border-radius: 4px;
+      cursor: pointer;
+    flex: 1 1 120px;
+  max-width: 200px;
+  text-align: center;
+}
+    .eb-menu-btn:hover {
+      background: var(--color-fuego);
+      border-color: var(--color-oro);
+      color: #ffffff;
+    }
+
+    /* CONTENEDOR PRINCIPAL */
+    .eb-container { max-width: 1220px; margin: 20px auto; padding: 0 20px; }
+    .eb-box {
+      background: var(--fondo-panel);
+      border: 2px solid var(--borde-metal);
+      border-top: 3px solid var(--color-energia);
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    .eb-box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 10px;
+    }
+    .eb-box-title {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-oro);
+    }
+    .eb-nav-arrow {
+      background: var(--fondo-tarjeta);
+      color: #ffffff;
+      border: 1px solid var(--color-energia);
+      width: 34px;
+      height: 32px;
+      font-weight: bold;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .eb-nav-arrow:hover {
+      background: var(--color-energia);
+      color: #002536;
+    }
+
+    /* CARRUSEL SUPERIOR DE CAPITULOS */
+.eb-track {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding-bottom: 6px;
+      scrollbar-color: var(--color-fuego) #0d0502;
+      scrollbar-width: thin;
+    }
+    .eb-track::-webkit-scrollbar {
+      height: 10px;
+    }
+    .eb-track::-webkit-scrollbar-track {
+      background: #0d0502;
+      border-radius: 6px;
+    }
+    .eb-track::-webkit-scrollbar-thumb {
+      background: var(--borde-metal);
+      border-radius: 6px;
+      border: 1px solid var(--color-energia);
+    }
+    .eb-track::-webkit-scrollbar-thumb:hover {
+      background: var(--color-fuego);
+    }
+    .eb-card {
+      flex: 0 0 185px;
+      background: var(--fondo-tarjeta);
+      border: 2px solid var(--borde-metal);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .eb-card:hover { border-color: var(--color-oro); }
+    .eb-card img {
+      width: 100%;
+      height: auto;
+      aspect-ratio: 8.5 / 11;
+      object-fit: contain;
+      display: block;
+      background: #002536;
+    }
+    .eb-card-empty {
+      width: 100%;
+      aspect-ratio: 8.5 / 11;
+      background: #002536;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--texto-gris);
+      font-size: 12px;
+      font-weight: bold;
+    }
+    .eb-card-info { padding: 8px; }
+    .eb-card-num {
+      font-size: 11px;
+      font-weight: 900;
+      color: var(--color-energia);
+      display: block;
+    }
+    .eb-card-title { font-size: 13px; font-weight: 700; }
+
+    /* GRID COMIC + SIDEBAR */
+    .eb-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 20px;
+      align-items: start;
+    }
+
+    /* PAGINA DE CAPITULOS: lista centrada, sin columna lateral */
+    body.eb-capitulos-page .eb-layout {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+    }
+    body.eb-capitulos-page .eb-layout > main { display: none !important; }
+    body.eb-capitulos-page .eb-layout > aside {
+      width: 100%;
+      max-width: 850px;
+      margin: 0 auto;
+    }
+    body.eb-capitulos-page #sidebar-sec { display: none !important; }
+    body.eb-capitulos-page #eb-sidebar-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 720px;
+      margin: 0 auto;
+    }
+    body.eb-capitulos-page .eb-sort-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 0 0 14px;
+    }
+  .eb-sort-btn {
+  background: var(--fondo-tarjeta);
+  color: var(--color-oro);
+  border: 1px solid var(--color-fuego);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 800;
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.eb-sort-btn:hover {
+  background: var(--color-fuego);
+  color: #ffffff;
+}
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    body.eb-capitulos-page .eb-sort-btn:hover {
+      background: #00516d;
+      color: #ffffff;
+    }
+    body.eb-capitulos-page .eb-layout aside .eb-box-head {
+      justify-content: center;
+    }
+    body.eb-capitulos-page .eb-layout aside .eb-box-title {
+      text-align: center;
+      font-size: 18px;
+    }
+    .post {
+      background: var(--fondo-panel);
+      border: 2px solid var(--borde-metal);
+      border-radius: 6px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+    .post-title, .post-title a { color: var(--color-oro); margin-bottom: 12px; }
+
+    /* LIMPIAR ELEMENTOS ESTORBOSOS DE BLOGGER */
+    .post-share-buttons,
+    .share-buttons,
+    #Attribution1, #ReportAbuse1, #BlogSearch1, #PageList1, .blogger, .navbar { display: none !important; }
+
+    .post-footer-line.post-share-buttons,
+    .blog-feeds,
+    .feed-links {
+      display: none !important;
+    }
+
+    /* VISOR DE PAGINAS EN CARRUSEL + PANTALLA COMPLETA */
+    .eb-reader {
+      background: #001f2d;
+      border: 2px solid var(--borde-metal);
+      border-radius: 6px;
+      padding: 12px;
+      margin-top: 8px;
+    }
+    .eb-reader:fullscreen,
+    .eb-reader:-webkit-full-screen {
+      background: #000000;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .eb-screen {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 280px;
+      background: #001722;
+      margin-bottom: 10px;
+      flex: 1;
+    }
+    .eb-screen img {
+      max-height: 75vh;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+    /* PANTALLA COMPLETA — escritorio: pagina por pagina con zoom/pan (copiado del lector de Minus).
+       screen = scroll vertical, frame = recorta, canvas = translate + scale */
+    .eb-frame, .eb-canvas { display: contents; }
+    .eb-zoom, .eb-strip, .eb-fsbar, .eb-taptoread { display: none; }
+    .eb-reader:fullscreen .eb-screen,
+    .eb-reader:-webkit-full-screen .eb-screen {
+      min-height: 0;
+      margin-bottom: 0;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
+    }
+    .eb-reader:fullscreen .eb-bar,
+    .eb-reader:-webkit-full-screen .eb-bar { padding: 6px 12px; background: #001722; }
+    .eb-reader:fullscreen .eb-screen.eb-zoomed,
+    .eb-reader:-webkit-full-screen .eb-screen.eb-zoomed { cursor: grab; user-select: none; touch-action: none; }
+    .eb-reader:fullscreen .eb-frame,
+    .eb-reader:-webkit-full-screen .eb-frame {
+      display: block;
+      width: fit-content;
+      max-width: none;
+      overflow: hidden;
+    }
+    .eb-reader:fullscreen .eb-canvas,
+    .eb-reader:-webkit-full-screen .eb-canvas {
+      display: block;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .eb-reader:fullscreen .eb-screen img,
+    .eb-reader:-webkit-full-screen .eb-screen img {
+      max-width: none;
+      max-height: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .eb-reader:fullscreen .eb-zoom,
+    .eb-reader:-webkit-full-screen .eb-zoom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-oro);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .eb-zoom input { min-width: 90px; accent-color: var(--color-oro); cursor: pointer; }
+    .eb-zoom strong { color: #ffffff; min-width: 38px; }
+
+    /* PANTALLA COMPLETA — movil: tira vertical con todas las imagenes + 2 botones */
+    .eb-reader.eb-tira:fullscreen,
+    .eb-reader.eb-tira:-webkit-full-screen {
+      padding: 0;
+      background: #000000;
+    }
+    .eb-reader.eb-tira:fullscreen .eb-screen,
+    .eb-reader.eb-tira:fullscreen .eb-bar,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-screen,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-bar { display: none; }
+    .eb-reader.eb-tira:fullscreen .eb-strip,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-strip {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      outline: none;
+      text-align: center;
+      scrollbar-width: thin;
+    }
+    .eb-strip img {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .eb-reader.eb-tira:fullscreen .eb-fsbar,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar {
+      display: flex;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(0, 23, 34, 0.92);
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
+    }
+    .eb-reader.eb-tira:fullscreen .eb-taptoread,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-taptoread {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      position: absolute;
+      z-index: 5;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      min-height: 46px;
+      max-width: calc(100vw - 48px);
+      padding: 0 18px;
+      border: 2px solid var(--color-energia);
+      border-radius: 999px;
+      background: var(--fondo-panel);
+      color: var(--color-oro);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+      font-size: 14px;
+      font-weight: 900;
+      cursor: pointer;
+    }
+    .eb-taptoread svg { width: 20px; height: 20px; fill: none; stroke: var(--color-fuego); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .eb-reader.eb-tira.eb-leyendo:fullscreen .eb-taptoread,
+    .eb-reader.eb-tira.eb-leyendo:-webkit-full-screen .eb-taptoread { display: none; }
+    .eb-reader.eb-tira:fullscreen .eb-fsbar.eb-visible,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar.eb-visible { transform: none; }
+    .eb-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .eb-count { font-size: 13px; font-weight: 800; color: var(--color-oro); }
+    .eb-controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .eb-rbtn {
+      background: var(--fondo-tarjeta);
+      color: #ffffff;
+      border: 1px solid var(--color-energia);
+      padding: 6px 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .eb-rbtn:hover:not(:disabled) {
+      background: var(--color-fuego);
+      border-color: var(--color-oro);
+    }
+    .eb-rbtn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* LISTA LATERAL DE CAPITULOS */
+    .eb-side-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .eb-side-list a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--fondo-tarjeta);
+      border: 1px solid var(--borde-metal);
+      padding: 8px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+    .eb-side-list a:hover { border-color: var(--color-oro); }
+
+    /* WIDGETS EXTRAS EN SIDEBAR */
+    aside .widget {
+      background: var(--fondo-panel);
+      border: 2px solid var(--borde-metal);
+      border-radius: 6px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+    aside .widget h2 {
+      font-size: 15px;
+      font-weight: 900;
+      text-transform: uppercase;
+      color: var(--color-oro);
+      margin-bottom: 10px;
+    }
+    aside .widget ul { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    aside .widget li a {
+      display: block;
+      background: var(--fondo-tarjeta);
+      padding: 6px 10px;
+      border-radius: 4px;
+      font-size: 13px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      background: var(--fondo-panel);
+      border-top: 2px solid var(--borde-metal);
+      color: var(--texto-gris);
+      font-size: 13px;
+    }
+
+    @media (max-width: 850px) {
+      .eb-layout { grid-template-columns: 1fr; }
+    }
+
+    /* REPRODUCTOR YOUTUBE FLOTANTE */
+    .eb-yt-box {
+      display: flex;
+      gap: 8px;
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 9999;
+    }
+    .eb-yt-toggle {
+      background: var(--fondo-panel);
+      color: var(--color-oro);
+      border: 2px solid var(--color-energia);
+      border-top: 3px solid var(--color-fuego);
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 900;
+      font-size: 12px;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.7);
+    }
+    .eb-yt-toggle:hover {
+      background: var(--color-fuego);
+      color: #ffffff;
+    }
+
+    /* HOME: TITULOS ESTILO CAPCOM / MARVEL VS CAPCOM 2 (Anton, cursiva, degradado dorado-fuego) */
+    html { scroll-behavior: smooth; }
+    .eb-capcom {
+      display: inline-block;
+      font-family: 'Anton', 'Impact', 'Arial Black', sans-serif;
+      font-weight: 400;
+      font-style: italic;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-size: 30px;
+      line-height: 1.1;
+      margin-bottom: 14px;
+      padding-right: 6px;
+      transform: skewX(-6deg);
+      background: linear-gradient(180deg, #fff7c2 0%, #ffd000 42%, #ff6a00 58%, #e63900 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1px #3a0f00;
+      filter: drop-shadow(3px 3px 0 #000000);
+    }
+    .eb-capcom-xl { font-size: clamp(44px, 9vw, 92px); margin-bottom: 6px; }
+    .eb-subtitulo {
+      font-family: 'Russo One', 'Trebuchet MS', sans-serif;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-oro);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    .eb-home { display: block; }
+    .eb-hero { text-align: center; }
+    .eb-hero-texto { max-width: 720px; margin: 0 auto; color: var(--texto-gris); }
+    .eb-about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .eb-home .eb-box p { margin-bottom: 10px; color: var(--texto-blanco); }
+    #eb-contacto, #eb-acerca, #eb-creador { scroll-margin-top: 90px; }
+    .eb-datos, .eb-contacto-lista { list-style: none; display: grid; gap: 8px; margin-top: 12px; }
+    .eb-datos li, .eb-contacto-lista li {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 12px;
+      background: var(--fondo-tarjeta);
+      border: 1px solid var(--borde-metal);
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .eb-datos strong, .eb-contacto-lista strong {
+      font-family: 'Russo One', 'Trebuchet MS', sans-serif;
+      font-weight: 400;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-size: 12px;
+      color: var(--color-oro);
+    }
+    .eb-contacto-lista a { color: var(--color-energia); font-weight: 800; }
+    .eb-contacto-lista a:hover { color: var(--color-oro); }
+    .eb-creador-fila { display: flex; align-items: center; gap: 14px; margin-bottom: 12px; }
+    .eb-avatar {
+      flex: 0 0 auto;
+      width: 78px;
+      height: 78px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      border: 3px solid var(--color-oro);
+      background: linear-gradient(135deg, var(--color-fuego), var(--color-energia));
+      font-family: 'Anton', 'Impact', sans-serif;
+      font-size: 30px;
+      font-style: italic;
+      color: #ffffff;
+      box-shadow: 0 0 0 3px var(--fondo-panel), 0 6px 16px rgba(0, 0, 0, 0.6);
+    }
+    .eb-home .eb-nombre { font-family: 'Russo One', 'Trebuchet MS', sans-serif; font-size: 18px; color: var(--color-oro) !important; margin-bottom: 2px; }
+    .eb-home .eb-rol { text-transform: uppercase; letter-spacing: 0.1em; font-size: 12px; color: var(--texto-gris) !important; margin-bottom: 0; }
+    @media (max-width: 850px) {
+      .eb-about-grid { grid-template-columns: 1fr; }
+    }
+  ]]></b:skin>
+  <b:if cond='data:view.isHomepage'>
+    <style type='text/css'>
+      /* Portada limpia: las entradas aparecen al elegir una sección del menú. */
+      .eb-layout { display: none !important; }
+    </style>
+  </b:if>
+</head>
+
+<body>
+  <header class='eb-top'>
+    <div class='eb-top-in'>
+      <b:section id='header-sec' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='Header1' locked='false' title='expboosters/manga (cabecera)' type='Header' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmwjV4SQHHIvisso61gP_muaoaH4DGt26gsWQ_N0B2xXUSHDGhg_Lox9QtomxJKdiRqxIoytevuLunKdepX2cwR6hb_fHR4ByVx6uhozLGudbdNRvGpO95KbxjHXy6ZDPNT7VcmoPEEzZ4e2Y2H62UsvUZe0Xu3Bno3KMQ9WED1HGEEJZ1qRCqou07ZQ/s3590/expboosters%20logo.png</b:widget-setting>
+            <b:widget-setting name='displayHeight'>1038</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+            <b:widget-setting name='displayWidth'>3590</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+    <div class='header-widget'>
+      <b:include cond='data:imagePlacement in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='image'/>
+      <b:include cond='data:imagePlacement not in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='title'/>
+      <b:include cond='data:imagePlacement != &quot;REPLACE&quot;' name='description'/>
+      <b:include cond='data:shrinkToFit and data:imagePlacement != &quot;BEHIND&quot;' name='shrinkToFitStyle'/>
+    </div>
+    <b:include cond='data:imagePlacement == &quot;BEHIND&quot;' name='behindImageStyle'/>
+  </b:includable>
+          <b:includable id='behindImageStyle'>
+    <b:if cond='data:sourceUrl'>
+      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
+      <style type='text/css'>
+        .header-widget {
+          background-position: <data:blog.locale.languageAlignment/>;
+          background-repeat: no-repeat;
+          background-size: <data:backgroundSize/>;
+        }
+      </style>
+      </b:with>
+    </b:if>
+  </b:includable>
+          <b:includable id='description'>
+    <p>
+      <data:this.description/>
+    </p>
+  </b:includable>
+          <b:includable id='image'>
+    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
+      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
+      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      </b:with>
+    </a>
+  </b:includable>
+          <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .header-widget-img-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+          <b:includable id='title'>
+    <h1>
+      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+        <data:title/>
+      </b:tag>
+    </h1>
+  </b:includable>
+        </b:widget>
+      </b:section>
+
+      <nav class='eb-menu'>
+        <a class='eb-menu-btn' href='#' id='eb-link-cap'>Capítulos</a>
+        <a class='eb-menu-btn' href='#' id='eb-link-gal'>Galería de Arte</a>
+        <a class='eb-menu-btn' href='#' id='eb-link-ext'>Extras</a>
+        <a class='eb-menu-btn' href='#eb-contacto' id='eb-link-contacto'>Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class='eb-container'>
+    <!-- CARRUSEL DE CAPITULOS -->
+    <div class='eb-box'>
+      <div class='eb-box-head'>
+        <span class='eb-box-title'>Selección de Capítulos</span>
+        <span>
+          <button class='eb-nav-arrow eb-solo-click' id='eb-btn-prev' type='button'>&#9664;</button>
+          <button class='eb-nav-arrow eb-solo-click' id='eb-btn-next' type='button'>&#9654;</button>
+        </span>
+      </div>
+      <div class='eb-track' id='eb-carousel'>
+        <span style='color:#9bc5d6;font-size:13px;'>Buscando capítulos...</span>
+      </div>
+    </div>
+
+    <b:if cond='data:view.isHomepage'>
+    <!-- EB-HOME-INICIO -->
+    <section class='eb-home'>
+
+      <div class='eb-box eb-hero'>
+        <img alt='ExpBoosters' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKP1iRVldH26OhILR5ZPgroDa9CGXj7xrFkQM178YckhcvM8Ea5DOlJ-IdWyOjPiKGjOMPtzdvzprnFPz_eYuVhfON9syMU-LG3B_68VF-wf_60RpVUq_dm3lmmGCKZ10Rqy7i1yOuX64Xx2Uc79zPaX9w4qTRZ3HcCG0_HrpVxHNG06TaRvgRPMFi1w/s1600/expboosters%20logo.png' style='display: block; max-width: 100%; width: auto; max-height: 95px; margin: 0 auto;'/>
+        <p class='eb-subtitulo'>Manga &#9679; Batallas &#9679; Comunidad</p>
+        <p class='eb-hero-texto'>Bienvenido al sitio oficial de ExpBoosters, donde podrás leer el cómic completo y explorar ilustraciones exclusivas del proyecto. Elige un capítulo del carrusel y empieza a leer.</p>
+      </div>
+
+      <div class='eb-about-grid'>
+        <div class='eb-box' id='eb-acerca'>
+          <h3 class='eb-capcom'>Acerca de Expboosters</h3>
+          <p>ExpBoosters es un cómic de acción y peleas creado por julianvillagtm, pensado para lectores que disfrutan los combates intensos, el ritmo dinámico y el arte lleno de energía.</p>
+          <p>En este espacio se publican los capítulos del cómic junto con ilustraciones, diseños y material visual del proyecto a medida que la historia avanza.</p>
+          <ul class='eb-datos'>
+            <li><strong>Género</strong><span>Acción / Peleas</span></li>
+            <li><strong>Estado</strong><span>En publicación</span></li>
+            <li><strong>Capítulos</strong><span>06 y contando</span></li>
+            <li><strong>Desde</strong><span>2026</span></li>
+          </ul>
+        </div>
+
+        <div class='eb-box' id='eb-creador'>
+          <h3 class='eb-capcom'>Acerca de su creador</h3>
+          <div class='eb-creador-fila'>
+            <div aria-hidden='true' class='eb-avatar' style='width: 72px; height: 72px; flex-shrink: 0; overflow: hidden; border-radius: 50%;'>
+  <img alt='Julián Villa Gastélum' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgSA8d7nMZajB8jt6M32rAMP80iLx4fsUTC3f6SNRiCU4aF_kmEyWpBtufagDKGkmDuRY00aOxxbcGYQ2iPcymr7bJe3D_l10uZWPkpNxszOBiPDvEdB3IaJt8pChnzF2grmvB9GNTmVkMiVAV3_Lya2GLaCFpb0mEQBm86zFg-5ABxh707c3wabWG4-g/s1600/julian%20avatar.jpg' style='width: 100%; height: 100%; object-fit: cover; object-position: center; display: block;'/>
+</div>
+            <div>
+              <p class='eb-nombre'>Julián Villa Gastélum</p>
+              <p class='eb-rol'>Autor &amp; Ilustrador</p>
+            </div>
+          </div>
+          <p>&#161;Hola! Soy julianvillagtm, autor y dibujante de cómics detrás de este espacio dedicado a ExpBoosters. Aquí alojo mi cómic y comparto ilustraciones, bocetos y arte relacionado con este proyecto.</p>
+          <p>En este blog encontrarás las páginas publicadas, piezas de arte complementarias, avances visuales y novedades de ExpBoosters. Gracias por pasar a leer, ver el arte y acompañar el proyecto.</p>
+        </div>
+      </div>
+
+      <div class='eb-box' id='eb-contacto'>
+        <h3 class='eb-capcom'>Contacto</h3>
+        <p>Conecta con ExpBoosters para compartir opiniones, sugerencias o propuestas de colaboración. Sígueme en mis redes para ver más arte y nuevos capítulos.</p>
+        <ul class='eb-contacto-lista'>
+          <li><strong>Instagram</strong><a href='https://www.instagram.com/julianvillagtm/' rel='noopener noreferrer' target='_blank'>@julianvillagtm</a></li>
+  <li><strong>YouTube</strong><a href='https://www.youtube.com/@julianvillagtm4023' rel='noopener noreferrer' target='_blank'>/julianvillagtm4023</a></li>
+          <li><strong>Ubicación</strong><span>México</span></li>
+        </ul>
+      </div>
+
+    </section>
+    <!-- EB-HOME-FIN -->
+    </b:if>
+
+    <div class='eb-layout'>
+      <main>
+        <b:section id='main-sec' showaddelement='yes'>
+          <b:widget id='Blog1' locked='true' title='Entradas del blog' type='Blog' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showDateHeader'>false</b:widget-setting>
+              <b:widget-setting name='showShareButtons'>true</b:widget-setting>
+              <b:widget-setting name='showCommentLink'>true</b:widget-setting>
+              <b:widget-setting name='showAuthor'>false</b:widget-setting>
+              <b:widget-setting name='style.unittype'>TextAndImage</b:widget-setting>
+              <b:widget-setting name='timestampLabel'/>
+              <b:widget-setting name='reactionsLabel'/>
+              <b:widget-setting name='showAuthorProfile'>false</b:widget-setting>
+              <b:widget-setting name='style.layout'>1x1</b:widget-setting>
+              <b:widget-setting name='showLabels'>true</b:widget-setting>
+              <b:widget-setting name='showLocation'>true</b:widget-setting>
+              <b:widget-setting name='postLabelsLabel'/>
+              <b:widget-setting name='showTimestamp'>true</b:widget-setting>
+              <b:widget-setting name='postsPerAd'>3</b:widget-setting>
+              <b:widget-setting name='showBacklinks'>false</b:widget-setting>
+              <b:widget-setting name='showInlineAds'>true</b:widget-setting>
+              <b:widget-setting name='showReactions'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <div class='blog-posts hfeed container'>
+    <b:loop index='i' values='data:posts' var='post'>
+      <b:include data='post' name='postCommentsAndAd'/>
+    </b:loop>
+  </div>
+  <b:include cond='data:view.isMultipleItems' name='postPagination'/>
+  <b:include name='feedLinks'/>
+  <b:if cond='data:blog.isGoogleEverywhereLinkTooltipEnabled'>
+    <b:include name='tooltipCss'/>
+  </b:if>
+</b:includable>
+            <b:includable id='aboutPostAuthor'>
+  <div class='author-name'>
+    <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+      <span>
+        <data:post.author.name/>
+      </span>
+    </a>
+  </div>
+  <div>
+    <span class='author-desc'>
+      <data:post.author.aboutMe/>
+    </span>
+  </div>
+</b:includable>
+            <b:includable id='addComments'>
+  <a expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:message name='messages.postAComment'/>
+  </a>
+</b:includable>
+            <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+            <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+            <b:includable id='commentAuthorAvatar'>
+  <div class='avatar-image-container'>
+    <img class='author-avatar' expr:src='data:comment.authorAvatarSrc' height='35' width='35'/>
+  </div>
+</b:includable>
+            <b:includable id='commentDeleteIcon' var='comment'>
+  <span expr:class='&quot;item-control &quot; + data:comment.adminClass'>
+    <b:if cond='data:showCmtPopup'>
+      <div class='goog-toggle-button'>
+        <div class='goog-inline-block comment-action-icon'/>
+      </div>
+    <b:else/>
+      <a class='comment-delete' expr:href='data:comment.deleteUrl' expr:title='data:messages.deleteComment'>
+        <img src='https://resources.blogblog.com/img/icon_delete13.gif'/>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='commentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='commentFormIframeSrc' var='post'>
+  <a expr:href='data:post.commentFormIframeSrc' id='comment-editor-src'/>
+</b:includable>
+            <b:includable id='commentItem' var='comment'>
+  <div class='comment' expr:id='&quot;c&quot; + data:comment.id'>
+    <b:include cond='data:blog.enabledCommentProfileImages' name='commentAuthorAvatar'/>
+
+    <div class='comment-block'>
+      <div class='comment-author'>
+        <b:if cond='data:comment.authorUrl'>
+          <b:message name='messages.authorSaidWithLink'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+            <b:param expr:value='data:comment.authorUrl' name='authorUrl'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.authorSaid'>
+            <b:param expr:value='data:comment.author' name='authorName'/>
+          </b:message>
+        </b:if>
+      </div>
+      <div expr:class='&quot;comment-body&quot; + (data:comment.isDeleted ? &quot; deleted&quot; : &quot;&quot;)'>
+        <data:comment.body/>
+      </div>
+      <div class='comment-footer'>
+        <span class='comment-timestamp'>
+          <a expr:href='data:comment.url' title='comment permalink'>
+            <data:comment.timestamp/>
+          </a>
+          <b:include data='comment' name='commentDeleteIcon'/>
+        </span>
+      </div>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='commentList' var='comments'>
+  <div id='comments-block'>
+    <b:loop values='data:comments' var='comment'>
+      <b:include data='comment' name='commentItem'/>
+    </b:loop>
+  </div>
+</b:includable>
+            <b:includable id='commentPicker' var='post'>
+  <b:if cond='data:post.showThreadedComments'>
+    <b:include data='post' name='threadedComments'/>
+  <b:else/>
+    <b:include data='post' name='comments'/>
+  </b:if>
+</b:includable>
+            <b:includable id='comments' var='post'>
+  <section expr:class='&quot;comments&quot; + (data:post.embedCommentForm ? &quot; embed&quot; : &quot;&quot;)' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+    <b:if cond='data:post.allowComments'>
+
+      <b:include name='commentsTitle'/>
+
+      <div expr:id='data:widget.instanceId + &quot;_comments-block-wrapper&quot;'>
+        <b:include cond='data:post.comments' data='post.comments' name='commentList'/>
+      </div>
+
+      <b:if cond='data:post.commentPagingRequired'>
+        <div class='paging-control-container'>
+          <b:if cond='data:post.hasOlderLinks'>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.oldestLinkUrl'>
+              <data:messages.oldest/>
+            </a>
+            <a expr:class='data:post.oldLinkClass' expr:href='data:post.olderLinkUrl'>
+              <data:messages.older/>
+            </a>
+          </b:if>
+
+          <span class='comment-range-text'>
+            <data:post.commentRangeText/>
+          </span>
+
+          <b:if cond='data:post.hasNewerLinks'>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newerLinkUrl'>
+              <data:messages.newer/>
+            </a>
+            <a expr:class='data:post.newLinkClass' expr:href='data:post.newestLinkUrl'>
+              <data:messages.newest/>
+            </a>
+          </b:if>
+        </div>
+      </b:if>
+
+      <div class='footer'>
+        <b:if cond='data:post.embedCommentForm'>
+          <b:if cond='data:post.allowNewComments'>
+            <b:include data='post' name='commentForm'/>
+          <b:else/>
+            <data:post.noNewCommentsText/>
+          </b:if>
+        <b:else/>
+          <b:if cond='data:post.allowComments'>
+            <b:include data='post' name='addComments'/>
+          </b:if>
+        </b:if>
+      </div>
+    </b:if>
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+            <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+            <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='commentsTitle'>
+  <h3 class='title'><data:messages.comments/></h3>
+</b:includable>
+            <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+            <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='feedLinks'>
+  <b:if cond='!data:view.isPost'> <!-- Blog feed links -->
+    <b:if cond='data:feedLinks'>
+      <div class='blog-feeds'>
+        <b:include data='feedLinks' name='feedLinksBody'/>
+      </div>
+    </b:if>
+  <b:else/> <!--Post feed links -->
+    <div class='post-feeds'>
+      <b:loop values='data:posts' var='post'>
+        <b:if cond='data:post.allowComments and data:post.feedLinks'>
+          <b:include data='post.feedLinks' name='feedLinksBody'/>
+        </b:if>
+      </b:loop>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='feedLinksBody' var='links'>
+  <div class='feed-links'>
+  <data:messages.subscribeTo/>
+  <b:loop values='data:links' var='f'>
+     <a class='feed-link' expr:href='data:f.url' expr:type='data:f.mimeType' target='_blank'><data:f.name/> (<data:f.feedType/>)</a>
+  </b:loop>
+  </div>
+</b:includable>
+            <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+            <b:includable id='googlePlusShare'>
+</b:includable>
+            <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='homePageLink'>
+  <a class='home-link' expr:href='data:blog.homepageUrl'>
+    <data:messages.home/>
+  </a>
+</b:includable>
+            <b:includable id='iframeComments' var='post'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='inlineAd' var='post'>
+  <b:if cond='!data:view.isPreview'>
+    <b:if cond='data:this.adCode or data:this.adClientId or data:blog.adsenseClientId'>
+      <!-- Ad -->
+      <div class='inline-ad'>
+        <b:if cond='data:this.adCode != &quot;&quot;'>
+          <data:this.adCode/>
+        <b:else/>
+          <b:include cond='data:this.adClientId or data:blog.adsenseClientId' name='defaultAdUnit'/>
+        </b:if>
+      </div>
+    </b:if>
+  <b:else/>
+    <div class='inline-ad'>
+      <div class='inline-ad-placeholder'>
+        <span><b:message name='messages.adsGoHere'/></span>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='nextPageLink'>
+  <a class='blog-pager-older-link' expr:href='data:olderPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-older-link&quot;' expr:title='data:messages.olderPosts'>
+    <data:messages.olderPosts/>
+  </a>
+</b:includable>
+            <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+            <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+            <b:includable id='post' var='post'>
+  <div class='post'>
+    <b:include data='post' name='postMeta'/>
+    <b:include data='post' name='postTitle'/>
+    <b:include name='headerByline'/>
+    <b:if cond='data:view.isSingleItem'>
+      <b:include data='post' name='postBody'/>
+    <b:else/>
+      <b:include data='post' name='postBodySnippet'/>
+      <b:include data='post' name='postJumpLink'/>
+    </b:if>
+    <b:include data='post' name='postFooter'/>
+  </div>
+</b:includable>
+            <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='postBody' var='post'>
+  <!-- If metaDescription is empty, use the post body as the schema.org description too, for G+/FB snippeting. -->
+  <div class='post-body entry-content float-container' expr:id='&quot;post-body-&quot; + data:post.id'>
+    <data:post.body/>
+  </div>
+</b:includable>
+            <b:includable id='postBodySnippet' var='post'>
+  <b:include data='post' name='postBody'/>
+</b:includable>
+            <b:includable id='postCommentsAndAd' var='post'>
+  <article class='post-outer-container'>
+    <!-- Post title and body -->
+    <div class='post-outer'>
+      <b:include data='post' name='post'/>
+    </div>
+
+    <!-- Comments -->
+    <b:include cond='data:view.isSingleItem' data='post' name='commentPicker'/>
+
+    <!-- Show ad inside post container, after comments, if single item. -->
+    <b:include cond='data:view.isSingleItem and data:post.includeAd' data='post' name='inlineAd'/>
+  </article>
+
+  <!-- Show ad outside post container (between posts) for feed pages. -->
+  <b:include cond='data:view.isMultipleItems and data:post.includeAd' data='post' name='inlineAd'/>
+</b:includable>
+            <b:includable id='postCommentsLink'>
+  <b:if cond='data:view.isMultipleItems'>
+    <span class='byline post-comment-link container'>
+      <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+    </span>
+  </b:if>
+</b:includable>
+            <b:includable id='postFooter' var='post'>
+  <div class='post-footer'>
+    <b:include name='footerBylines'/>
+    <b:include data='post' name='postFooterAuthorProfile'/>
+  </div>
+</b:includable>
+            <b:includable id='postFooterAuthorProfile' var='post'>
+  <b:if cond='data:post.author.aboutMe and data:view.isPost'>
+    <div class='author-profile'>
+      <b:if cond='data:post.author.authorPhoto.url'>
+        <img class='author-image' expr:src='data:post.author.authorPhoto.url' width='50px'/>
+        <div class='author-about'>
+          <b:include data='post' name='aboutPostAuthor'/>
+        </div>
+      <b:else/>
+        <b:include data='post' name='aboutPostAuthor'/>
+      </b:if>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='postHeader' var='post'>
+  <b:include name='headerByline'/>
+</b:includable>
+            <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+            <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+            <b:includable id='postMeta' var='post'>
+  <b:include data='post' name='postMetadataJSON'/>
+</b:includable>
+            <b:includable id='postMetadataJSONImage'>
+  &quot;image&quot;: {
+    &quot;@type&quot;: &quot;ImageObject&quot;,
+    <b:if cond='data:post.featuredImage.isResizable'>
+    &quot;url&quot;: &quot;<b:eval expr='resizeImage(data:post.featuredImage, 1200, &quot;1200:630&quot;)'/>&quot;,
+    &quot;height&quot;: 630,
+    &quot;width&quot;: 1200
+    <b:else/>
+    &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/w1200/&quot;,
+    &quot;height&quot;: 348,
+    &quot;width&quot;: 1200
+    </b:if>
+  },
+</b:includable>
+            <b:includable id='postMetadataJSONPublisher'>
+ &quot;publisher&quot;: {
+    &quot;@type&quot;: &quot;Organization&quot;,
+    &quot;name&quot;: &quot;Blogger&quot;,
+    &quot;logo&quot;: {
+      &quot;@type&quot;: &quot;ImageObject&quot;,
+      &quot;url&quot;: &quot;https://blogger.googleusercontent.com/img/b/U2hvZWJveA/AVvXsEgfMvYAhAbdHksiBA24JKmb2Tav6K0GviwztID3Cq4VpV96HaJfy0viIu8z1SSw_G9n5FQHZWSRao61M3e58ImahqBtr7LiOUS6m_w59IvDYwjmMcbq3fKW4JSbacqkbxTo8B90dWp0Cese92xfLMPe_tg11g/h60/&quot;,
+      &quot;width&quot;: 206,
+      &quot;height&quot;: 60
+    }
+  },
+</b:includable>
+            <b:includable id='postPagination'>
+  <div class='blog-pager container' id='blog-pager'>
+    <b:include cond='data:newerPageUrl' name='previousPageLink'/>
+    <b:include cond='data:olderPageUrl' name='nextPageLink'/>
+    <b:include cond='data:view.url != data:blog.homepageUrl' name='homePageLink'/>
+  </div>
+</b:includable>
+            <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+            <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='postTitle' var='post'>
+  <a expr:name='data:post.id'/>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title entry-title'>
+      <b:if cond='data:post.link or (data:post.url and data:view.url != data:post.url)'>
+        <a expr:href='data:post.link ?: data:post.url'><data:post.title/></a>
+      <b:else/>
+        <data:post.title/>
+      </b:if>
+    </h3>
+  </b:if>
+</b:includable>
+            <b:includable id='previousPageLink'>
+  <a class='blog-pager-newer-link' expr:href='data:newerPageUrl' expr:id='data:widget.instanceId + &quot;_blog-pager-newer-link&quot;' expr:title='data:messages.newerPosts'>
+    <data:messages.newerPosts/>
+  </a>
+</b:includable>
+            <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+            <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+            <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+            <b:includable id='threadedCommentForm' var='post'>
+  <div class='comment-form'>
+    <a name='comment-form'/>
+    <h4 id='comment-post-message'><data:messages.postAComment/></h4>
+    <b:if cond='data:this.messages.blogComment != &quot;&quot;'>
+      <p><data:this.messages.blogComment/></p>
+    </b:if>
+    <b:include data='post' name='commentFormIframeSrc'/>
+    <iframe allowtransparency='allowtransparency' class='blogger-iframe-colorize blogger-comment-from-post' expr:height='data:cmtIframeInitialHeight ?: &quot;90px&quot;' frameborder='0' id='comment-editor' name='comment-editor' src='' width='100%'/>
+    <data:post.cmtfpIframe/>
+    <script type='text/javascript'>
+      BLOG_CMT_createIframe(&#39;<data:post.appRpcRelayPath/>&#39;);
+    </script>
+  </div>
+</b:includable>
+            <b:includable id='threadedCommentJs' var='post'>
+  <script async='async' expr:src='data:post.commentSrc' type='text/javascript'/>
+  <b:template-script inline='true' name='threaded_comments'/>
+  <script type='text/javascript'>
+    blogger.widgets.blog.initThreadedComments(
+        <data:post.commentJso/>,
+        <data:post.commentMsgs/>,
+        <data:post.commentConfig/>);
+  </script>
+</b:includable>
+            <b:includable id='threadedComments' var='post'>
+  <section class='comments threaded' expr:data-embed='data:post.embedCommentForm' expr:data-num-comments='data:post.numberOfComments' id='comments'>
+    <a name='comments'/>
+
+    <b:include name='commentsTitle'/>
+
+    <div class='comments-content'>
+      <b:if cond='data:post.embedCommentForm'>
+        <b:include data='post' name='threadedCommentJs'/>
+      </b:if>
+      <div id='comment-holder'>
+         <data:post.commentHtml/>
+      </div>
+    </div>
+
+    <p class='comment-footer'>
+      <b:if cond='data:post.allowNewComments'>
+        <b:include data='post' name='threadedCommentForm'/>
+      <b:else/>
+        <data:post.noNewCommentsText/>
+      </b:if>
+      <b:if cond='data:post.showManageComments'>
+        <b:include data='post' name='manageComments'/>
+      </b:if>
+    </p>
+
+    <b:if cond='data:showCmtPopup'>
+      <div id='comment-popup'>
+        <iframe allowtransparency='allowtransparency' frameborder='0' id='comment-actions' name='comment-actions' scrolling='no'>
+        </iframe>
+      </div>
+    </b:if>
+  </section>
+</b:includable>
+            <b:includable id='tooltipCss'>
+  <style>
+    .post-body a.b-tooltip-container {
+      position: relative;
+      display: inline-block;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip {
+      display: block !important;
+      position: absolute;
+      top: 100%;
+      left: 50%;
+      transform: translate(-20%, 1px);
+      visibility: hidden;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 0.2s ease-in-out;
+    }
+
+    .post-body a.b-tooltip-container .b-tooltip iframe {
+      width: 200px;
+      height: 198px;
+      max-width: none;
+      border: none;
+      border-radius: 20px;
+      box-shadow: 1px 1px 3px 1px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (hover: hover) {
+      .post-body a.b-tooltip-container:hover .b-tooltip {
+        visibility: visible;
+        opacity: 1;
+      }
+    }
+  </style>
+</b:includable>
+          </b:widget>
+          <b:widget id='BlogSearch1' locked='false' title='Buscar este blog' type='BlogSearch' visible='false'>
+            <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+            <b:includable id='content'>
+  <div class='widget-content' role='search'>
+    <b:include name='searchForm'/>
+  </div>
+</b:includable>
+            <b:includable id='searchForm'>
+  <form expr:action='data:blog.searchUrl'>
+    <b:attr cond='not data:view.isPreview' name='target' value='_top'/>
+    <b:include name='urlParamsAsFormInput'/>
+    <div class='search-input'>
+      <input autocomplete='off' expr:aria-label='data:messages.searchThisBlog' expr:placeholder='data:messages.searchThisBlog' expr:value='data:view.isSearch ? data:view.search.query.escaped : &quot;&quot;' name='q'/>
+    </div>
+    <b:include name='searchSubmit'/>
+  </form>
+</b:includable>
+            <b:includable id='searchSubmit'>
+  <input class='search-action' expr:value='data:messages.search.escaped' type='submit'/>
+</b:includable>
+          </b:widget>
+          <b:widget id='AdSense1' locked='false' title='' type='AdSense' version='2' visible='true'>
+            <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+            <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+          </b:widget>
+          <b:widget id='AdSense2' locked='false' title='' type='AdSense' version='2' visible='true'>
+            <b:includable id='main'>
+  <div class='widget-content'>
+    <b:if cond='data:adCode'>
+      <data:adCode/>
+    <b:else/>
+      <b:include name='defaultAdUnit'/>
+    </b:if>
+  </div>
+</b:includable>
+            <b:includable id='defaultAdUnit'>
+  <ins class='adsbygoogle' data-ad-format='auto' expr:data-ad-client='data:adClientId ?: data:blog.adsenseClientId' expr:data-ad-host='data:blog.adsenseHostId' expr:style='data:style ?: &quot;display: block;&quot;'>
+    <b:attr cond='not data:blog.analytics4' expr:value='data:blog.analyticsAccountNumber' name='data-analytics-uacct'/>
+  </ins>
+  <script>
+   (adsbygoogle = window.adsbygoogle || []).push({});
+  </script>
+</b:includable>
+          </b:widget>
+          <b:widget id='Attribution1' locked='false' title='' type='Attribution' visible='false'>
+            <b:widget-settings>
+              <b:widget-setting name='copyright'/>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <div class='widget-content'>
+    <div class='blogger'>
+      <a expr:href='data:bloggerUrl' rel='nofollow'>
+        <b:include name='flatBloggerIcon'/>
+        <b:message name='messages.poweredByBlogger'/>
+      </a>
+    </div>
+
+    <b:if cond='data:imageAuthor'>
+      <div class='image-attribution'>
+        <b:if cond='data:imageAuthor.url'>
+          <b:message name='messages.templateImagesByLink'>
+            <b:param expr:value='data:imageAuthor.url'/>
+            <b:param expr:value='data:imageAuthor.name'/>
+          </b:message>
+        <b:else/>
+          <b:message name='messages.templateImagesBy'>
+            <b:param expr:value='data:imageAuthor.name'/>
+          </b:message>
+        </b:if>
+      </div>
+    </b:if>
+
+    <b:if cond='data:copyright != &quot;&quot;'>
+      <div class='copyright'><data:copyright/></div>
+    </b:if>
+  </div>
+</b:includable>
+          </b:widget>
+          <b:widget id='BlogArchive1' locked='false' title='' type='BlogArchive' visible='false'>
+            <b:widget-settings>
+              <b:widget-setting name='showStyle'>FLAT</b:widget-setting>
+              <b:widget-setting name='yearPattern'>yyyy</b:widget-setting>
+              <b:widget-setting name='showWeekEnd'>true</b:widget-setting>
+              <b:widget-setting name='monthPattern'>MMMM yyyy</b:widget-setting>
+              <b:widget-setting name='dayPattern'>MMM dd</b:widget-setting>
+              <b:widget-setting name='weekPattern'>MM/dd</b:widget-setting>
+              <b:widget-setting name='chronological'>false</b:widget-setting>
+              <b:widget-setting name='showPosts'>true</b:widget-setting>
+              <b:widget-setting name='frequency'>MONTHLY</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+            <b:includable id='content'>
+  <div class='widget-content'>
+    <div id='ArchiveList'>
+      <div expr:id='data:widget.instanceId + &quot;_ArchiveList&quot;'>
+        <b:include cond='data:this.style == &quot;HIERARCHY&quot;' name='hierarchy'/>
+        <b:include cond='data:this.style in {&quot;FLAT&quot;, &quot;MENU&quot;}' name='flat'/>
+      </div>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='flat'>
+  <ul class='flat'>
+    <b:loop values='data:data' var='i'>
+      <li class='archivedate'>
+        <a expr:href='data:i.url'>
+          <data:i.name/><span class='post-count'><data:i.post-count/></span>
+        </a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+            <b:includable id='hierarchy'>
+  <b:include data='data' name='interval'/>
+</b:includable>
+            <b:includable id='interval' var='intervals'>
+  <ul class='hierarchy'>
+    <b:loop values='data:intervals' var='interval'>
+      <li class='archivedate'>
+        <div class='hierarchy-title'>
+          <a class='post-count-link' expr:href='data:interval.url'>
+            <data:interval.name/>
+            <span class='post-count'><data:interval.post-count/></span>
+          </a>
+        </div>
+        <div class='hierarchy-content'>
+          <b:include cond='data:interval.data' data='interval.data' name='interval'/>
+          <b:include cond='data:interval.posts' data='interval.posts' name='posts'/>
+        </div>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+            <b:includable id='posts' var='posts'>
+  <ul class='posts hierarchy'>
+    <b:loop values='data:posts' var='post'>
+      <li>
+        <a expr:href='data:post.url'><data:post.title/></a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+          </b:widget>
+          <b:widget id='ReportAbuse1' locked='false' title='' type='ReportAbuse' visible='false'>
+            <b:includable id='main'>
+  <b:include name='reportAbuse'/>
+</b:includable>
+          </b:widget>
+          <b:widget cond='data:view.isSingleItem and data:posts any (p =&gt; p.id != data:view.postId)' id='PopularPosts1' locked='false' title='' type='PopularPosts' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='numItemsToShow'>3</b:widget-setting>
+              <b:widget-setting name='showThumbnails'>true</b:widget-setting>
+              <b:widget-setting name='showSnippets'>true</b:widget-setting>
+              <b:widget-setting name='timeRange'>LAST_YEAR</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'>
+    <b:include name='snippetedPosts'/>
+  </div>
+</b:includable>
+            <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+            <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+            <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+            <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+            <b:includable id='googlePlusShare'>
+</b:includable>
+            <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+            <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+            <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='postCommentsLink'>
+  <span class='byline post-comment-link container'>
+    <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+  </span>
+</b:includable>
+            <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+            <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+            <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+            <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+            <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+            <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+            <b:includable id='snippetedPostByline'>
+  <b:with value='(data:widgets first (w =&gt; w.type == &quot;Blog&quot;)).allBylineItems' var='blogBylines'>
+    <div class='item-byline'>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;author&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showAuthor' data='post' name='postAuthor'/>
+      </b:with>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;timestamp&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showDate' data='post' name='postTimestamp'/>
+      </b:with>
+    </div>
+  </b:with>
+</b:includable>
+            <b:includable id='snippetedPostContent'>
+  <div class='post-content'>
+    <b:include cond='data:this.postDisplay.showTitle' name='snippetedPostTitle'/>
+    <b:include cond='data:this.postDisplay.showDate or data:this.postDisplay.showAuthor' name='snippetedPostByline'/>
+    <b:include cond='data:this.postDisplay.showSnippet' data='post' name='postSnippet'/>
+    <b:include cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage' name='snippetedPostThumbnail'/>
+  </div>
+</b:includable>
+            <b:includable id='snippetedPostThumbnail'>
+  <div class='item-thumbnail'>
+    <a expr:href='data:post.url'>
+      <b:include data='{                         image: data:post.featuredImage,                         imageSizes: [72, 144],                         imageRatio: &quot;1:1&quot;,                         sourceSizes: &quot;72px&quot;                        }' name='responsiveImage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='snippetedPostTitle'>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+  </b:if>
+</b:includable>
+            <b:includable id='snippetedPosts'>
+  <div role='feed'>
+    <!-- Don't render the post that we're currently already looking at. -->
+    <b:loop values='data:posts filter (p =&gt; p.id != data:view.postId)' var='post'>
+      <article class='post' role='article'>
+        <b:include name='snippetedPostContent'/>
+      </article>
+    </b:loop>
+  </div>
+</b:includable>
+          </b:widget>
+          <b:widget cond='!data:view.isPost' id='PageList1' locked='false' title='' type='PageList' visible='false'>
+            <b:widget-settings>
+              <b:widget-setting name='pageListJson'><![CDATA[{"home":{"href":"http://expboostersmangaaa.blogspot.com/","position":0,"title":"Inicio"}}]]></b:widget-setting>
+              <b:widget-setting name='homeTitle'>Inicio</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+            <b:includable id='content'>
+  <div class='widget-content'>
+    <b:include name='pageList'/>
+  </div>
+</b:includable>
+            <b:includable id='overflowButton'>
+  <b:include name='verticalMoreIcon'/>
+</b:includable>
+            <b:includable id='overflowablePageList'>
+  <div class='overflowable-container'>
+    <div class='overflowable-contents'>
+      <div class='container'>
+        <b:with value='true' var='overflow'>
+        <b:with value='&quot;tabs&quot;' var='pageListClass'>
+          <b:include name='pageList'/>
+        </b:with>
+        </b:with>
+      </div>
+    </div>
+    <div class='overflow-button hidden'>
+      <b:include name='overflowButton'/>
+    </div>
+  </div>
+</b:includable>
+            <b:includable id='pageLink'>
+  <li>
+    <b:class cond='data:overflow' name='overflowable-item'/>
+    <b:class cond='data:link.isCurrentPage' name='selected'/>
+
+    <a expr:href='data:link.href'><data:link.title/></a>
+  </li>
+</b:includable>
+            <b:includable id='pageList'>
+  <ul>
+    <b:class cond='data:pageListClass' expr:name='data:pageListClass'/>
+    <b:loop values='data:links' var='link'>
+      <b:include name='pageLink'/>
+    </b:loop>
+  </ul>
+</b:includable>
+          </b:widget>
+          <b:widget id='Profile1' locked='false' title='Datos personales' type='Profile' visible='false'>
+            <b:widget-settings>
+              <b:widget-setting name='showaboutme'>true</b:widget-setting>
+              <b:widget-setting name='showlocation'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+            <b:includable id='authorProfileImage'>
+  <img class='profile-img' expr:alt='data:messages.myPhoto' expr:height='data:authorPhoto.height' expr:src='data:authorPhoto.image' expr:width='data:authorPhoto.width'/>
+</b:includable>
+            <b:includable id='content'>
+  <b:if cond='data:team'>
+    <div class='widget-content team'>
+      <b:include name='teamProfile'/>
+    </div>
+  <b:else/>
+    <div class='widget-content individual'>
+      <b:include name='userProfile'/>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='defaultProfileImage'>
+  <div class='default-avatar'/>
+</b:includable>
+            <b:includable id='profileImage'>
+  <b:if cond='data:authorPhoto.image'>
+    <b:include name='authorProfileImage'/>
+  <b:else/>
+    <b:include name='defaultProfileImage'/>
+  </b:if>
+</b:includable>
+            <b:includable id='teamProfile'>
+  <ul>
+    <b:loop values='data:authors' var='author'>
+      <li>
+        <div class='team-member'>
+          <b:include data='author' name='teamProfileLink'/>
+        </div>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+            <b:includable id='teamProfileLink'>
+  <a class='profile-link g-profile' expr:href='data:userUrl' rel='nofollow'>
+    <b:include name='profileImage'/>
+    <span class='profile-name'><data:display-name/></span>
+  </a>
+</b:includable>
+            <b:includable id='userLocation'>
+  <dd class='profile-data location'><data:location/></dd>
+</b:includable>
+            <b:includable id='userProfile'>
+  <b:include name='userProfileImage'/>
+  <b:include name='userProfileInfo'/>
+</b:includable>
+            <b:includable id='userProfileData'>
+  <dt class='profile-data'>
+    <a class='profile-link g-profile' expr:href='data:userUrl' rel='author nofollow'>
+      <data:displayname/>
+    </a>
+  </dt>
+</b:includable>
+            <b:includable id='userProfileImage'>
+  <a expr:href='data:userUrl' rel='nofollow'>
+    <b:include name='profileImage'/>
+  </a>
+</b:includable>
+            <b:includable id='userProfileInfo'>
+  <div class='profile-info'>
+    <dl class='profile-datablock'>
+      <b:class cond='data:showlocation and data:location != &quot;&quot;' name='has-location'/>
+
+      <b:include name='userProfileData'/>
+      <b:include cond='data:showlocation and data:location != &quot;&quot;' name='userLocation'/>
+      <b:include cond='data:aboutme != &quot;&quot;' name='userProfileText'/>
+    </dl>
+    <b:include name='viewProfileLink'/>
+  </div>
+</b:includable>
+            <b:includable id='userProfileText'>
+  <dd class='profile-textblock'>
+    <data:aboutme/>
+  </dd>
+</b:includable>
+            <b:includable id='viewProfileLink'>
+  <a class='profile-link' expr:href='data:userUrl' rel='author nofollow'>
+    <data:messages.viewMyCompleteProfile/>
+  </a>
+</b:includable>
+          </b:widget>
+          <b:widget cond='data:view.isHomepage' id='FeaturedPost1' locked='false' title='' type='FeaturedPost' version='2' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='showSnippet'>true</b:widget-setting>
+              <b:widget-setting name='showPostTitle'>true</b:widget-setting>
+              <b:widget-setting name='showFirstImage'>true</b:widget-setting>
+              <b:widget-setting name='useMostRecentPost'>true</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <div class='widget-content'>
+    <b:include name='snippetedPosts'/>
+  </div>
+</b:includable>
+            <b:includable id='blogThisShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=270,width=475\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='bylineByName' var='byline'>
+  <b:switch var='data:byline.name'>
+  <b:case value='share'/>
+    <b:include cond='data:post.shareUrl' name='postShareButtons'/>
+  <b:case value='comments'/>
+    <b:include cond='data:post.allowComments' name='postCommentsLink'/>
+  <b:case value='location'/>
+    <b:include cond='data:post.location' name='postLocation'/>
+  <b:case value='timestamp'/>
+    <b:include cond='not data:view.isPage' name='postTimestamp'/>
+  <b:case value='author'/>
+    <b:include name='postAuthor'/>
+  <b:case value='labels'/>
+    <b:include cond='data:post.labels' name='postLabels'/>
+  <b:case value='icons'/>
+    <b:include cond='data:post.emailPostUrl' name='emailPostIcon'/>
+  </b:switch>
+</b:includable>
+            <b:includable id='bylineRegion' var='regionItems'>
+  <b:loop values='data:regionItems' var='byline'>
+    <b:include data='byline' name='bylineByName'/>
+  </b:loop>
+</b:includable>
+            <b:includable id='commentsLink'>
+  <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
+    <b:if cond='data:post.numberOfComments &gt; 0'>
+      <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
+      </b:message>
+    <b:else/>
+      <data:messages.postAComment/>
+    </b:if>
+  </a>
+</b:includable>
+            <b:includable id='commentsLinkIframe'>
+  <!-- G+ comments, no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='emailPostIcon'>
+  <span class='byline post-icons'>
+    <!-- email post links -->
+    <span class='item-action'>
+      <a expr:href='data:post.emailPostUrl' expr:title='data:messages.emailPost'>
+        <b:include data='{ iconClass: &quot;touch-icon sharing-icon&quot; }' name='emailIcon'/>
+      </a>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='facebookShare'>
+  <b:with value='&quot;window.open(this.href, \&quot;_blank\&quot;, \&quot;height=430,width=640\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='footerBylines'>
+  <b:if cond='data:widgets.Blog.first.footerBylines'>
+    <b:loop index='i' values='data:widgets.Blog.first.footerBylines' var='region'>
+      <b:if cond='not data:region.items.empty'>
+        <div expr:class='&quot;post-footer-line post-footer-line-&quot; + (data:i + 1)'>
+          <b:with value='&quot;footer-&quot; + (data:i + 1)' var='regionName'>
+            <b:include data='region.items' name='bylineRegion'/>
+          </b:with>
+        </div>
+      </b:if>
+    </b:loop>
+  </b:if>
+</b:includable>
+            <b:includable id='googlePlusShare'>
+</b:includable>
+            <b:includable id='headerByline'>
+  <b:if cond='data:widgets.Blog.first.headerByline'>
+    <div class='post-header'>
+      <div class='post-header-line-1'>
+        <b:with value='&quot;header-1&quot;' var='regionName'>
+          <b:include data='data:widgets.Blog.first.headerByline.items' name='bylineRegion'/>
+        </b:with>
+      </div>
+    </div>
+  </b:if>
+</b:includable>
+            <b:includable id='linkShare'>
+  <b:with value='&quot;window.prompt(\&quot;Copy to clipboard: Ctrl+C, Enter\&quot;, \&quot;&quot; + data:originalUrl + &quot;\&quot;); return false;&quot;' var='onclick'>
+    <b:include name='platformShare'/>
+  </b:with>
+</b:includable>
+            <b:includable id='otherSharingButton'>
+  <span class='sharing-platform-button sharing-element-other' expr:aria-label='data:messages.shareToOtherApps.escaped' expr:data-url='data:originalUrl' expr:title='data:messages.shareToOtherApps.escaped' role='menuitem' tabindex='-1'>
+    <b:with value='{key: &quot;sharingOther&quot;}' var='platform'>
+      <b:include name='sharingPlatformIcon'/>
+    </b:with>
+    <span class='platform-sharing-text'><data:messages.shareOtherApps.escaped/></span>
+  </span>
+</b:includable>
+            <b:includable id='platformShare'>
+  <a expr:class='&quot;goog-inline-block sharing-&quot; + data:platform.key' expr:data-url='data:originalUrl' expr:href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:onclick='data:onclick ? data:onclick : &quot;&quot;' expr:title='data:platform.shareMessage' target='_blank'>
+    <span class='share-button-link-text'>
+      <data:platform.shareMessage/>
+    </span>
+  </a>
+</b:includable>
+            <b:includable id='postAuthor'>
+  <span class='byline post-author vcard'>
+    <span class='post-author-label'>
+      <data:byline.label/>
+    </span>
+    <span class='fn'>
+      <b:if cond='data:post.author.profileUrl'>
+        <meta expr:content='data:post.author.profileUrl'/>
+        <a class='g-profile' expr:href='data:post.author.profileUrl' rel='author' title='author profile'>
+          <span><data:post.author.name/></span>
+        </a>
+      <b:else/>
+        <span><data:post.author.name/></span>
+      </b:if>
+    </span>
+  </span>
+</b:includable>
+            <b:includable id='postCommentsLink'>
+  <span class='byline post-comment-link container'>
+    <b:include cond='data:post.commentSource != 1' name='commentsLink'/>
+  </span>
+</b:includable>
+            <b:includable id='postJumpLink' var='post'>
+  <div class='jump-link flat-button'>
+    <a expr:href='data:post.url fragment &quot;more&quot;' expr:title='data:post.title'>
+      <b:eval expr='data:blog.jumpLinkMessage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='postLabels'>
+  <span class='byline post-labels'>
+    <span class='byline-label'><data:byline.label/></span>
+    <b:loop index='i' values='data:post.labels' var='label'>
+      <a expr:href='data:label.url' rel='tag'>
+        <data:label.name/>
+      </a>
+    </b:loop>
+  </span>
+</b:includable>
+            <b:includable id='postLocation'>
+  <span class='byline post-location'>
+    <data:byline.label/>
+    <a expr:href='data:post.location.mapsUrl' target='_blank'><data:post.location.name/></a>
+  </span>
+</b:includable>
+            <b:includable id='postReactions'>
+  <!-- Reaction feature no longer available. The includable is retained for backwards-compatibility. -->
+</b:includable>
+            <b:includable id='postShareButtons'>
+  <div class='byline post-share-buttons goog-inline-block'>
+    <b:with value='data:sharingId ?: ((data:widget.instanceId ?: &quot;sharing&quot;) + &quot;-&quot; + (data:regionName ?: &quot;byline&quot;) + &quot;-&quot; + data:post.id)' var='sharingId'>
+      <!-- Note: 'sharingButtons' includable is from the default Sharing widget markup. -->
+      <b:include data='{                                                sharingId: data:sharingId,                                                originalUrl: data:post.url,                                                platforms: data:this.sharing.platforms,                                                shareUrl: data:post.shareUrl,                                                shareTitle: data:post.title,                                              }' name='sharingButtons'/>
+    </b:with>
+  </div>
+</b:includable>
+            <b:includable id='postTimestamp'>
+  <span class='byline post-timestamp'>
+    <data:byline.label/>
+    <b:if cond='data:post.url'>
+      <meta expr:content='data:post.url.canonical'/>
+      <a class='timestamp-link' expr:href='data:post.url' rel='bookmark' title='permanent link'>
+        <time class='published' expr:datetime='data:post.date.iso8601' expr:title='data:post.date.iso8601'>
+          <data:post.date/>
+        </time>
+      </a>
+    </b:if>
+  </span>
+</b:includable>
+            <b:includable id='sharingButton'>
+  <span expr:aria-label='data:platform.shareMessage' expr:class='&quot;sharing-platform-button sharing-element-&quot; + data:platform.key' expr:data-href='data:shareUrl + &quot;&amp;target=&quot; + data:platform.target' expr:data-url='data:originalUrl' expr:title='data:platform.shareMessage' role='menuitem' tabindex='-1'>
+    <b:include name='sharingPlatformIcon'/>
+    <span class='platform-sharing-text'><data:platform.name/></span>
+  </span>
+</b:includable>
+            <b:includable id='sharingButtonContent'>
+  <div class='flat-icon-button ripple'>
+    <b:include name='shareIcon'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtons'>
+  <div class='sharing' expr:aria-owns='&quot;sharing-popup-&quot; + data:sharingId' expr:data-title='data:shareTitle'>
+    <button class='sharing-button touch-icon-button' expr:aria-controls='&quot;sharing-popup-&quot; + data:sharingId' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-button-&quot; + data:sharingId' role='button'>
+      <b:include name='sharingButtonContent'/>
+    </button>
+    <b:include name='sharingButtonsMenu'/>
+  </div>
+</b:includable>
+            <b:includable id='sharingButtonsMenu'>
+  <div class='share-buttons-container'>
+    <ul aria-hidden='true' class='share-buttons hidden' expr:aria-label='data:messages.share.escaped' expr:id='&quot;sharing-popup-&quot; + data:sharingId' role='menu'>
+      <b:loop values='(data:platforms ?: data:blog.sharing.platforms) filter (p =&gt; p.key not in {&quot;blogThis&quot;})' var='platform'>
+        <li>
+          <b:include name='sharingButton'/>
+        </li>
+      </b:loop>
+      <li aria-hidden='true' class='hidden'>
+        <b:include name='otherSharingButton'/>
+      </li>
+    </ul>
+  </div>
+</b:includable>
+            <b:includable id='sharingPlatformIcon'>
+  <b:include data='{ iconClass: (&quot;touch-icon sharing-&quot; + data:platform.key) }' expr:name='data:platform.key + &quot;Icon&quot;'/>
+</b:includable>
+            <b:includable id='snippetedPostByline'>
+  <b:with value='(data:widgets first (w =&gt; w.type == &quot;Blog&quot;)).allBylineItems' var='blogBylines'>
+    <div class='item-byline'>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;author&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showAuthor' data='post' name='postAuthor'/>
+      </b:with>
+      <b:with value='data:blogBylines first (i =&gt; i.name == &quot;timestamp&quot;)' var='byline'>
+        <b:include cond='data:byline and data:this.postDisplay.showDate' data='post' name='postTimestamp'/>
+      </b:with>
+    </div>
+  </b:with>
+</b:includable>
+            <b:includable id='snippetedPostContent'>
+  <div class='post-content'>
+    <b:include cond='data:this.postDisplay.showTitle' name='snippetedPostTitle'/>
+    <b:include cond='data:this.postDisplay.showDate or data:this.postDisplay.showAuthor' name='snippetedPostByline'/>
+    <b:include cond='data:this.postDisplay.showSnippet' data='post' name='postSnippet'/>
+    <b:include cond='data:this.postDisplay.showFeaturedImage and data:post.featuredImage' name='snippetedPostThumbnail'/>
+  </div>
+</b:includable>
+            <b:includable id='snippetedPostThumbnail'>
+  <div class='item-thumbnail'>
+    <a expr:href='data:post.url'>
+      <b:include data='{                         image: data:post.featuredImage,                         imageSizes: [72, 144],                         imageRatio: &quot;1:1&quot;,                         sourceSizes: &quot;72px&quot;                        }' name='responsiveImage'/>
+    </a>
+  </div>
+</b:includable>
+            <b:includable id='snippetedPostTitle'>
+  <b:if cond='data:post.title != &quot;&quot;'>
+    <h3 class='post-title'><a expr:href='data:post.url'><data:post.title/></a></h3>
+  </b:if>
+</b:includable>
+            <b:includable id='snippetedPosts'>
+  <div role='feed'>
+    <!-- Don't render the post that we're currently already looking at. -->
+    <b:loop values='data:posts filter (p =&gt; p.id != data:view.postId)' var='post'>
+      <article class='post' role='article'>
+        <b:include name='snippetedPostContent'/>
+      </article>
+    </b:loop>
+  </div>
+</b:includable>
+          </b:widget>
+        </b:section>
+      </main>
+
+      <aside>
+        <!-- LISTA LATERAL ORDENADA -->
+        <div class='eb-box'>
+          <div class='eb-box-head'>
+            <span class='eb-box-title'>Lista de Capítulos</span>
+          </div>
+          <div class='eb-sort-wrap'>
+            <button class='eb-sort-btn' id='eb-sort-chapters' type='button'>Ver del más reciente al más antiguo</button>
+          </div>
+          <ul class='eb-side-list' id='eb-sidebar-list'>
+            <li style='color:#9bc5d6;font-size:13px;'>Buscando capítulos...</li>
+          </ul>
+        </div>
+
+        <!-- WIDGET NATIVO DE ETIQUETAS Y ARCHIVO DE BLOGGER COMO RESPALDO -->
+        <b:section id='sidebar-sec' showaddelement='yes'>
+          <b:widget id='Label1' locked='false' title='Secciones / Etiquetas' type='Label' visible='true'>
+            <b:widget-settings>
+              <b:widget-setting name='sorting'>ALPHA</b:widget-setting>
+              <b:widget-setting name='display'>LIST</b:widget-setting>
+              <b:widget-setting name='selectedLabelsList'/>
+              <b:widget-setting name='showType'>ALL</b:widget-setting>
+              <b:widget-setting name='showFreqNumbers'>false</b:widget-setting>
+            </b:widget-settings>
+            <b:includable id='main' var='this'>
+  <b:include name='widget-title'/>
+  <b:include name='content'/>
+</b:includable>
+            <b:includable id='cloud'>
+  <b:loop values='data:labels' var='label'>
+    <span class='label-size'>
+      <b:class expr:name='&quot;label-size-&quot; + data:label.cssSize'/>
+      <a class='label-name' expr:href='data:label.url'>
+        <data:label.name/>
+        <b:if cond='data:this.showFreqNumbers'>
+          <span class='label-count'><data:label.count/></span>
+        </b:if>
+      </a>
+    </span>
+  </b:loop>
+</b:includable>
+            <b:includable id='content'>
+  <div class='widget-content'>
+    <b:class expr:name='data:this.display + &quot;-label-widget-content&quot;'/>
+    <b:include cond='data:this.display == &quot;list&quot;' name='list'/>
+    <b:include cond='data:this.display == &quot;cloud&quot;' name='cloud'/>
+  </div>
+</b:includable>
+            <b:includable id='list'>
+  <ul>
+    <b:loop values='data:labels' var='label'>
+      <li>
+        <a class='label-name' expr:href='data:label.url'>
+          <data:label.name/>
+          <b:if cond='data:this.showFreqNumbers'>
+            <span class='label-count'><data:label.count/></span>
+          </b:if>
+        </a>
+      </li>
+    </b:loop>
+  </ul>
+</b:includable>
+          </b:widget>
+        </b:section>
+      </aside>
+    </div>
+  </div>
+
+  <footer>
+    <b:section id='footer-sec' showaddelement='yes'/>
+    <p>EXPBOOSTERS - <data:blog.title/></p>
+  </footer>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var base = window.location.origin;
+    // En la sección Capítulos, mostrar la lista en el centro del sitio.
+    if (/^\/search\/label\/Capitulo\/?$/i.test(window.location.pathname)) {
+      document.body.classList.add('eb-capitulos-page');
+    }
+
+    // 1. Enlaces de los botones superiores
+    var lCap = document.getElementById('eb-link-cap');
+    var lGal = document.getElementById('eb-link-gal');
+    var lExt = document.getElementById('eb-link-ext');
+    var lCon = document.getElementById('eb-link-contacto');
+    if (lCon) lCon.href = base + '/#eb-contacto';
+    if (lCap) lCap.href = base + '/search/label/Capitulo?max-results=100';
+    if (lGal) lGal.href = base + '/search/label/Arte?max-results=100';
+    if (lExt) lExt.href = base + '/search/label/Extras?max-results=100';
+
+    function limpiar(txt) {
+      return (txt || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function sacarNum(titulo) {
+      var t = titulo || '';
+      var m = t.match(/(?:cap[ií]tulo|cap\.?|ep\.?|episodio|#)\s*0*(\d+)/i);
+      if (m && m[1]) return parseInt(m[1], 10);
+      var n = t.match(/0*(\d+)/);
+      return n ? parseInt(n[1], 10) : 99999;
+    }
+
+    var registro = {};
+
+    function registrarCapitulos(arr) {
+      for (var i = 0; i < arr.length; i++) {
+        var it = arr[i];
+        var key = (it.url && it.url !== '#') ? it.url.split('?')[0] : limpiar(it.titulo);
+        if (!registro[key]) {
+          registro[key] = it;
+        } else {
+          if (!registro[key].img && it.img) registro[key].img = it.img;
+          if (registro[key].num === 99999 && it.num < 99999) registro[key].num = it.num;
+        }
+      }
+
+      var listaFinal = [];
+      for (var k in registro) {
+        if (registro.hasOwnProperty(k)) listaFinal.push(registro[k]);
+      }
+
+      listaFinal.sort(function(a, b) {
+        if (a.num !== b.num) return a.num - b.num;
+        return a.titulo.localeCompare(b.titulo);
+      });
+
+      dibujar(listaFinal);
+    }
+
+    var capitulosActuales = [];
+    var ordenAscendente = true; // capítulo 1, 2, 3... (del más antiguo al más reciente)
+
+    function dibujarListaCapitulos() {
+      var lista = document.getElementById('eb-sidebar-list');
+      if (!lista) return;
+      var ordenados = capitulosActuales.slice().sort(function(a, b) {
+        if (a.num !== b.num) return ordenAscendente ? a.num - b.num : b.num - a.num;
+        var cmp = a.titulo.localeCompare(b.titulo);
+        return ordenAscendente ? cmp : -cmp;
+      });
+      var htmlL = '';
+      for (var j = 0; j < ordenados.length; j++) {
+        var item = ordenados[j];
+        var numTag = item.num < 99999 ? ('#' + item.num) : 'CAP';
+        htmlL += '<li><a href="' + item.url + '"><span>' + item.titulo + '</span><span style="color:#a6eaff;">' + numTag + '</span></a></li>';
+      }
+      lista.innerHTML = htmlL;
+      var botonOrden = document.getElementById('eb-sort-chapters');
+      if (botonOrden) {
+        botonOrden.textContent = ordenAscendente
+          ? 'Ver del más reciente al más antiguo'
+          : 'Ver del más antiguo al más reciente';
+        botonOrden.setAttribute('aria-label', botonOrden.textContent);
+      }
+    }
+
+    var botonOrdenCapitulos = document.getElementById('eb-sort-chapters');
+    if (botonOrdenCapitulos) {
+      botonOrdenCapitulos.addEventListener('click', function() {
+        ordenAscendente = !ordenAscendente;
+        dibujarListaCapitulos();
+      });
+    }
+
+    function dibujar(caps) {
+      var carrusel = document.getElementById('eb-carousel');
+      var lista = document.getElementById('eb-sidebar-list');
+      capitulosActuales = caps.slice();
+
+      if (!caps.length) {
+        if (carrusel) carrusel.innerHTML = '<span style="color:#9bc5d6;font-size:13px;">Etiqueta tus capítulos con <b>Capitulo</b> y ponles número (ej. Capítulo 1).</span>';
+        if (lista) lista.innerHTML = '<li style="color:#9bc5d6;font-size:13px;">Sin capítulos encontrados aún.</li>';
+        return;
+      }
+
+      if (carrusel) {
+        var htmlC = '';
+        for (var i = 0; i < caps.length; i++) {
+          var c = caps[i];
+          var badge = c.num < 99999 ? ('CAP. ' + c.num) : 'CAPÍTULO';
+          var foto = c.img
+            ? '<img src="' + c.img + '" alt=""/>'
+            : '<div class="eb-card-empty">EXPBOOSTERS</div>';
+          htmlC += '<a class="eb-card" href="' + c.url + '">' + foto +
+                   '<div class="eb-card-info"><span class="eb-card-num">' + badge + '</span>' +
+                   '<div class="eb-card-title">' + c.titulo + '</div></div></a>';
+        }
+        carrusel.innerHTML = htmlC;
+      }
+
+      if (lista) dibujarListaCapitulos();
+    }
+
+    // 2. Leer primero las entradas ya visibles en el DOM (nunca falla por feed)
+    function leerDOM() {
+      var posts = document.querySelectorAll('.post');
+      var res = [];
+      for (var i = 0; i < posts.length; i++) {
+        var p = posts[i];
+        var link = p.querySelector('.post-title a, h3 a, h2 a, h1 a');
+        var titulo = link ? link.textContent.trim() : '';
+        var url = link ? link.getAttribute('href') : window.location.href;
+        var imgEl = p.querySelector('.post-body img, img');
+        var img = imgEl ? imgEl.getAttribute('src') : '';
+
+        var labels = p.querySelectorAll('.post-labels a, a[rel="tag"]');
+        var esCap = false;
+        for (var j = 0; j < labels.length; j++) {
+          var ltxt = limpiar(labels[j].textContent);
+          if (ltxt === 'capitulo' || ltxt === 'capitulos') { esCap = true; break; }
+        }
+        // Si no imprime etiquetas el widget pero el titulo dice Capitulo
+        if (!esCap && /cap[ií]tulo|cap\.?\s*\d+/i.test(titulo)) {
+          esCap = true;
+        }
+
+        if (esCap && titulo) {
+          res.push({ num: sacarNum(titulo), titulo: titulo, url: url, img: img });
+        }
+      }
+      if (res.length) registrarCapitulos(res);
+    }
+
+    // 3. Cargar via fetch (XMLHttpRequest) el feed JSON de Blogger (mas confiable que JSONP)
+    function pedirFeedFetch() {
+      var rutas = [
+        base + '/feeds/posts/default/-/Capitulo?alt=json&max-results=200',
+        base + '/feeds/posts/default/-/Cap%C3%ADtulo?alt=json&max-results=200',
+        base + '/feeds/posts/default?alt=json&max-results=200'
+      ];
+
+      rutas.forEach(function(urlFeed, idx) {
+        var xhr = new XMLHttpRequest();
+        xhr.open('GET', urlFeed, true);
+        xhr.onreadystatechange = function() {
+          if (xhr.readyState === 4 && xhr.status === 200) {
+            try {
+              var data = JSON.parse(xhr.responseText);
+              var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+              var encontrados = [];
+              for (var i = 0; i < entries.length; i++) {
+                var e = entries[i];
+                var tit = e.title ? e.title.$t : '';
+                var cats = e.category || [];
+                var tieneEtiqueta = false;
+                for (var c = 0; c < cats.length; c++) {
+                  var term = limpiar(cats[c].term);
+                  if (term === 'capitulo' || term === 'capitulos') { tieneEtiqueta = true; break; }
+                }
+                // En el feed general (idx === 2), aceptamos los que tengan etiqueta Capitulo o digan Capitulo en el titulo
+                if (idx < 2 || tieneEtiqueta || /cap[ií]tulo|cap\.?\s*\d+/i.test(tit)) {
+                  var href = '#';
+                  if (e.link) {
+                    for (var l = 0; l < e.link.length; l++) {
+                      if (e.link[l].rel === 'alternate') { href = e.link[l].href; break; }
+                    }
+                  }
+                  var thumb = (e.media$thumbnail && e.media$thumbnail.url)
+                    ? e.media$thumbnail.url.replace(/\/s\d+(-c)?\//, '/w400/')
+                    : '';
+                  encontrados.push({ num: sacarNum(tit), titulo: tit, url: href, img: thumb });
+                }
+              }
+              if (encontrados.length) registrarCapitulos(encontrados);
+            } catch (err) {}
+          }
+        };
+        xhr.send();
+      });
+    }
+
+    // 4. Visor de paginas (normal) + pantalla completa:
+    //    escritorio = pagina por pagina con zoom/pan (como Minus), movil = tira vertical (como Minus movil)
+    var urlActual = window.location.pathname;
+
+    function esMovil() {
+      return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 850;
+    }
+
+    function capituloSiguiente() {
+      var orden = capitulosActuales.slice().sort(function(a, b) {
+        return a.num !== b.num ? a.num - b.num : a.titulo.localeCompare(b.titulo);
+      });
+      for (var k = 0; k < orden.length; k++) {
+        if (new URL(orden[k].url, window.location.href).pathname === urlActual) return orden[k + 1] || null;
+      }
+      return null;
+    }
+
+    function iniciarVisor() {
+      var cuerpos = document.querySelectorAll('.post-body');
+      for (var i = 0; i < cuerpos.length; i++) {
+        var cuerpo = cuerpos[i];
+        if (cuerpo.getAttribute('data-eb-done')) continue;
+
+        var imgs = cuerpo.querySelectorAll('img');
+        if (!imgs || !imgs.length) continue;
+
+        var paginas = [];
+        for (var j = 0; j < imgs.length; j++) {
+          var s = imgs[j].getAttribute('src');
+          if (s) paginas.push(s);
+        }
+        if (!paginas.length) continue;
+
+        cuerpo.setAttribute('data-eb-done', '1');
+
+        var box = document.createElement('div');
+        box.className = 'eb-reader';
+
+        // scr (scroll) > frame (recorta) > canvas (zoom/pan) > pic  — igual que Minus
+        var scr = document.createElement('div');
+        scr.className = 'eb-screen';
+        var frame = document.createElement('div');
+        frame.className = 'eb-frame';
+        var canvas = document.createElement('div');
+        canvas.className = 'eb-canvas';
+        var pic = document.createElement('img');
+        pic.src = paginas[0];
+        pic.draggable = false;
+        canvas.appendChild(pic);
+        frame.appendChild(canvas);
+        scr.appendChild(frame);
+
+        var bar = document.createElement('div');
+        bar.className = 'eb-bar';
+
+        var cnt = document.createElement('span');
+        cnt.className = 'eb-count';
+
+        var grp = document.createElement('div');
+        grp.className = 'eb-controls';
+
+        var bPrev = document.createElement('button');
+        bPrev.type = 'button';
+        bPrev.className = 'eb-rbtn eb-nosound';
+        bPrev.innerHTML = 'Anterior';
+
+        var bNext = document.createElement('button');
+        bNext.type = 'button';
+        bNext.className = 'eb-rbtn eb-nosound';
+        bNext.innerHTML = 'Siguiente';
+
+        var bFull = document.createElement('button');
+        bFull.type = 'button';
+        bFull.className = 'eb-rbtn eb-solo-click';
+        bFull.innerHTML = 'Pantalla completa';
+
+        if (paginas.length > 1) {
+          grp.appendChild(bPrev);
+          grp.appendChild(bNext);
+        }
+        grp.appendChild(bFull);
+
+        // Zoom 100%-250% (solo visible en pantalla completa de escritorio)
+        var ZMIN = 100, ZMAX = 250, ZSTEP = 10;
+        var zoomBox = document.createElement('div');
+        zoomBox.className = 'eb-zoom';
+        var zLabel = document.createElement('span');
+        zLabel.textContent = 'ZOOM';
+        var zRange = document.createElement('input');
+        zRange.type = 'range';
+        zRange.min = ZMIN; zRange.max = ZMAX; zRange.step = ZSTEP; zRange.value = ZMIN;
+        var zPct = document.createElement('strong');
+        var zReset = document.createElement('button');
+        zReset.type = 'button';
+        zReset.className = 'eb-rbtn';
+        zReset.title = 'Restablecer zoom';
+        zReset.innerHTML = '&#8634;';
+        zoomBox.appendChild(zLabel);
+        zoomBox.appendChild(zRange);
+        zoomBox.appendChild(zPct);
+        zoomBox.appendChild(zReset);
+
+        bar.appendChild(cnt);
+        bar.appendChild(zoomBox);
+        bar.appendChild(grp);
+
+        // Modo tira (solo movil en pantalla completa): imagenes + 2 botones
+        var tira = document.createElement('div');
+        tira.className = 'eb-strip';
+        tira.tabIndex = -1;
+
+        var fsBar = document.createElement('div');
+        fsBar.className = 'eb-fsbar';
+        var bCap = document.createElement('button');
+        bCap.type = 'button';
+        bCap.className = 'eb-rbtn';
+        bCap.innerHTML = 'Siguiente capítulo';
+        var bSalir = document.createElement('button');
+        bSalir.type = 'button';
+        bSalir.className = 'eb-rbtn';
+        bSalir.innerHTML = 'Salir de pantalla completa';
+        fsBar.appendChild(bCap);
+        fsBar.appendChild(bSalir);
+
+        box.appendChild(scr);
+        box.appendChild(bar);
+        box.appendChild(tira);
+        box.appendChild(fsBar);
+
+        var pildora = document.createElement('button');
+        pildora.type = 'button';
+        pildora.className = 'eb-taptoread';
+        pildora.innerHTML = '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V10 5.5a1.5 1.5 0 0 1 3 0V10 7a1.5 1.5 0 0 1 3 0v8.2l1.2-1.5a1.7 1.7 0 0 1 2.7 2l-3.6 5A3 3 0 0 1 15.9 22h-4.2a4 4 0 0 1-3.1-1.5L5.2 16a1.8 1.8 0 0 1 2.8-2.2L10 16V11a1 1 0 0 0-2 0Z"/></svg>Toca para leer';
+        box.appendChild(pildora);
+
+        // ---- zoom / pan (escritorio) ----
+        var zoom = ZMIN, panX = 0, panY = 0, panning = false, lastX = 0, lastY = 0, panId = null;
+
+        function limitarPan(x, y) {
+          if (zoom <= ZMIN) return { x: 0, y: 0 };
+          var sc = zoom / 100;
+          var maxX = Math.max(0, (pic.offsetWidth * sc - frame.clientWidth) / 2);
+          var maxY = Math.max(0, (pic.offsetHeight * sc - frame.clientHeight) / 2);
+          return { x: Math.min(maxX, Math.max(-maxX, x)), y: Math.min(maxY, Math.max(-maxY, y)) };
+        }
+        // Ajusta la pagina completa a la pantalla (sin deformar) en escritorio
+        function ajustar() {
+          if (!esPantallaCompleta() || box.classList.contains('eb-tira') || !pic.naturalWidth) {
+            pic.style.width = ''; pic.style.height = '';
+            return;
+          }
+          var aw = scr.clientWidth, ah = scr.clientHeight, r = pic.naturalWidth / pic.naturalHeight;
+          var w = Math.min(aw, ah * r);
+          pic.style.width = w + 'px';
+          pic.style.height = (w / r) + 'px';
+          setZoom(zoom);
+        }
+        pic.onload = ajustar;
+        window.addEventListener('resize', ajustar);
+
+        function aplicarZoom() {
+          canvas.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + (zoom / 100) + ')';
+          zRange.value = zoom;
+          zPct.textContent = zoom + '%';
+          zReset.disabled = (zoom <= ZMIN);
+          scr.className = 'eb-screen' + (zoom > ZMIN ? ' eb-zoomed' : '');
+        }
+        function setZoom(v) {
+          zoom = Math.min(ZMAX, Math.max(ZMIN, v));
+          var p = limitarPan(panX, panY);
+          panX = p.x; panY = p.y;
+          aplicarZoom();
+        }
+        zRange.oninput = function() { setZoom(parseInt(zRange.value, 10)); };
+        zReset.onclick = function() { setZoom(ZMIN); };
+
+        // Arrastrar con zoom; el sobrante vertical pasa al scroll
+        scr.addEventListener('pointerdown', function(e) {
+          if (zoom <= ZMIN) return;
+          panning = true; panId = e.pointerId; lastX = e.clientX; lastY = e.clientY;
+          try { scr.setPointerCapture(panId); } catch (err) {}
+          e.preventDefault();
+        });
+        scr.addEventListener('pointermove', function(e) {
+          if (!panning) return;
+          var wantY = panY + (e.clientY - lastY);
+          var p = limitarPan(panX + (e.clientX - lastX), wantY);
+          scr.scrollTop -= (wantY - p.y);
+          panX = p.x; panY = p.y;
+          lastX = e.clientX; lastY = e.clientY;
+          aplicarZoom();
+          e.preventDefault();
+        });
+        function soltar() {
+          if (!panning) return;
+          try { scr.releasePointerCapture(panId); } catch (err) {}
+          panning = false; panId = null;
+          var p = limitarPan(panX, panY);
+          panX = p.x; panY = p.y;
+          aplicarZoom();
+        }
+        scr.addEventListener('pointerup', soltar);
+        scr.addEventListener('pointercancel', soltar);
+        scr.addEventListener('pointerleave', soltar);
+
+        // ---- modo tira (movil) ----
+        function llenarTira(lista) {
+          tira.innerHTML = '';
+          for (var n = 0; n < lista.length; n++) {
+            var im = document.createElement('img');
+            im.src = lista[n];
+            im.alt = 'Página ' + (n + 1);
+            tira.appendChild(im);
+          }
+          tira.scrollTop = 0;
+        }
+
+        function actualizarBotonCap() {
+          var sig = capituloSiguiente();
+          bCap.disabled = !sig;
+          bCap.innerHTML = sig ? 'Siguiente capítulo' : 'Último capítulo';
+        }
+
+        // Cambia de capitulo sin salir de pantalla completa (si falla, navega normal)
+        bCap.onclick = function() {
+          var sig = capituloSiguiente();
+          if (!sig) return;
+          var destino = new URL(sig.url, window.location.href);
+          bCap.disabled = true;
+          fetch(destino.pathname + destino.search)
+            .then(function(r) { return r.text(); })
+            .then(function(txt) {
+              var doc = new DOMParser().parseFromString(txt, 'text/html');
+              var nuevas = [];
+              var im2 = doc.querySelectorAll('.post-body img');
+              for (var m = 0; m < im2.length; m++) {
+                var u = im2[m].getAttribute('src');
+                if (u) nuevas.push(u);
+              }
+              if (!nuevas.length) throw new Error('sin imagenes');
+              urlActual = destino.pathname;
+              llenarTira(nuevas);
+              actualizarBotonCap();
+            })
+            .catch(function() { window.location.href = sig.url; });
+        };
+
+        // Toque corto sobre la tira muestra/oculta los botones (como Minus)
+        var toque = null, punteros = 0;
+        function empezarLectura() {
+          box.classList.add('eb-leyendo');
+          fsBar.classList.remove('eb-visible');
+        }
+        tira.addEventListener('pointerdown', function(e) {
+          punteros++;
+          toque = (punteros === 1) ? { x: e.clientX, y: e.clientY, t: Date.now() } : null;
+        });
+        function finToque(e, cancelado) {
+          if (punteros > 0) punteros--;
+          var tq = toque;
+          toque = null;
+          if (cancelado || !tq || punteros > 0) return;
+          if (Date.now() - tq.t < 500 && Math.hypot(e.clientX - tq.x, e.clientY - tq.y) < 10) {
+            if (!box.classList.contains('eb-leyendo')) empezarLectura();
+            else fsBar.classList.toggle('eb-visible');
+          }
+        }
+        tira.addEventListener('pointerup', function(e) { finToque(e, false); });
+        tira.addEventListener('pointercancel', function(e) { finToque(e, true); });
+        pildora.onclick = empezarLectura;
+
+        function salirFS() {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+        bSalir.onclick = salirFS;
+
+        // ---- paginas (visor normal y pantalla completa de escritorio) ----
+        var idx = 0;
+        function update() {
+          pic.src = paginas[idx];
+          panX = 0; panY = 0; scr.scrollTop = 0;
+          aplicarZoom();
+          cnt.innerHTML = paginas.length > 1 ? ('PÁGINA ' + (idx + 1) + ' / ' + paginas.length) : 'PÁGINA ÚNICA';
+          bPrev.disabled = (idx === 0);
+          bNext.disabled = (idx === paginas.length - 1);
+        }
+
+        bPrev.onclick = function() { if (idx > 0) { idx--; update(); } };
+        bNext.onclick = function() { if (idx < paginas.length - 1) { idx++; update(); } };
+        bFull.onclick = function() {
+          var fs = document.fullscreenElement || document.webkitFullscreenElement;
+          if (fs) { salirFS(); return; }
+          var movil = esMovil();
+          box.classList.toggle('eb-tira', movil);
+          fsBar.classList.add('eb-visible');
+          box.classList.remove('eb-leyendo');
+          punteros = 0; toque = null;
+          if (movil) {
+            urlActual = window.location.pathname;
+            llenarTira(paginas);
+            actualizarBotonCap();
+          }
+          var p = box.requestFullscreen ? box.requestFullscreen() : (box.webkitRequestFullscreen && box.webkitRequestFullscreen());
+          if (p && p.then) p.then(function() { if (movil) tira.focus(); }, function() {});
+        };
+
+        function esPantallaCompleta() {
+          return (document.fullscreenElement || document.webkitFullscreenElement) === box;
+        }
+
+        // Teclado en pantalla completa de escritorio: <- / -> cambian de pagina, arriba/abajo scroll
+        document.addEventListener('keydown', function(e) {
+          if (!esPantallaCompleta() || box.classList.contains('eb-tira')) return;
+          var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+          var escribiendo = tag === 'textarea' || tag === 'select' || (t && t.isContentEditable) ||
+            (tag === 'input' && t.type !== 'range');
+          if (escribiendo) return;
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (idx < paginas.length - 1) { idx++; update(); }
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (idx > 0) { idx--; update(); }
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            scr.scrollBy(0, Math.round(scr.clientHeight * 0.2));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            scr.scrollBy(0, -Math.round(scr.clientHeight * 0.2));
+          }
+        });
+
+        // Al salir de pantalla completa, zoom de vuelta a 100%
+        function alCambiarFS() {
+          if (!esPantallaCompleta() && zoom !== ZMIN) setZoom(ZMIN);
+          ajustar();
+          setTimeout(ajustar, 150);
+        }
+        document.addEventListener('fullscreenchange', alCambiarFS);
+        document.addEventListener('webkitfullscreenchange', alCambiarFS);
+
+        update();
+        cuerpo.innerHTML = '';
+        cuerpo.appendChild(box);
+      }
+    }
+
+    var pB = document.getElementById('eb-btn-prev');
+    var nB = document.getElementById('eb-btn-next');
+    var tr = document.getElementById('eb-carousel');
+    if (pB && tr) pB.onclick = function() { tr.scrollLeft -= 380; };
+    if (nB && tr) nB.onclick = function() { tr.scrollLeft += 380; };
+
+    function boot() {
+      leerDOM();
+      pedirFeedFetch();
+      iniciarVisor();
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+    setTimeout(iniciarVisor, 500);
+  })();
+  //]]>
+  </script>
+
+<script type='text/javascript'>
+//<![CDATA[
+(function() {
+  // Interruptor global de sonidos (boton "Sonidos") + zonas siempre en silencio
+  try { window.ebSonidoActivo = localStorage.getItem('eb-sonidos') !== 'off'; } catch (e) { window.ebSonidoActivo = true; }
+  // tipo: 'hover' o 'click'. .eb-solo-click = sin sonido al pasar el mouse, pero si al hacer clic.
+  window.ebSinSonido = function(el, tipo) {
+    if (!window.ebSonidoActivo) return true;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    if (!el || !el.closest) return false;
+    if (el.closest('.eb-solo-click')) return tipo === 'hover';
+    return !!el.closest('.eb-nosound, .eb-bar, .eb-fsbar, .eb-yt-box');
+  };
+})();
+//]]>
+</script>
+  
+ <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var SONIDO_HOVER_URL = 'https://res.cloudinary.com/igbx4aum/video/upload/v1795984276/mover_mono_kof.wav';
+    var SONIDO_SELECCION_URL = 'https://res.cloudinary.com/igbx4aum/video/upload/v1795984237/seleccion_de_mono_kof.wav';
+
+    var VOLUMEN_HOVER = 0.14;
+    var VOLUMEN_SELECCION = 0.25;
+
+    var ctx = null;
+    var bufHover = null;
+    var bufSeleccion = null;
+    var fuenteActiva = null;
+    var ultimoHoverEl = null;
+    var ultimoHoverTs = 0;
+    var ultimoClickTs = 0;
+
+    function getCtx() {
+      var AudioCtx = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtx) return null;
+      if (!ctx) ctx = new AudioCtx();
+      if (ctx.state === 'suspended') {
+        ctx.resume().catch(function() {});
+      }
+      return ctx;
+    }
+
+    function cargarAudio(url, onReady) {
+      if (!url) return;
+      var contexto = getCtx();
+      if (!contexto) return;
+      fetch(url)
+        .then(function(r) { return r.arrayBuffer(); })
+        .then(function(arr) { return contexto.decodeAudioData(arr); })
+        .then(function(dec) { if (onReady) onReady(dec); })
+        .catch(function() {});
+    }
+
+    function asegurarBuffers() {
+      var contexto = getCtx();
+      if (!contexto) return;
+      if (!bufHover) {
+        cargarAudio(SONIDO_HOVER_URL, function(d) { bufHover = d; });
+      }
+      if (!bufSeleccion) {
+        cargarAudio(SONIDO_SELECCION_URL, function(d) { bufSeleccion = d; });
+      }
+    }
+
+    function detenerSonidoActual() {
+      if (fuenteActiva) {
+        try {
+          fuenteActiva.stop(0);
+        } catch (e) {}
+        try {
+          fuenteActiva.disconnect();
+        } catch (e) {}
+        fuenteActiva = null;
+      }
+    }
+
+    // Reproduce SOLO el sonido pedido (hover O seleccion), cortando cualquiera que estuviera sonando
+    function reproducirExclusivo(tipo) {
+      var esSel = (tipo === 'seleccion');
+      var buffer = esSel ? bufSeleccion : bufHover;
+      var contexto = getCtx();
+      if (!contexto || contexto.state !== 'running' || !buffer) {
+        asegurarBuffers();
+        return;
+      }
+
+      detenerSonidoActual();
+
+      try {
+        var src = contexto.createBufferSource();
+        src.buffer = buffer;
+        var gain = contexto.createGain();
+        gain.gain.value = esSel ? VOLUMEN_SELECCION : VOLUMEN_HOVER;
+        src.connect(gain);
+        gain.connect(contexto.destination);
+        src.onended = function() {
+          if (fuenteActiva === src) fuenteActiva = null;
+        };
+        fuenteActiva = src;
+        src.start(0);
+      } catch (e) {}
+    }
+
+    // Silencio segun la regla central (window.ebSinSonido, definida arriba)
+    function esSiguienteOAnterior(el, tipo) {
+      return !!(window.ebSinSonido && window.ebSinSonido(el, tipo));
+    }
+
+    // 1. Solo cursor encima (mouseover): reproduce mover_mono_kof.wav
+    document.addEventListener('mouseover', function(ev) {
+      // Solo suena al entrar a un boton, enlace o capitulo (no al mover el mouse sobre fondos o textos)
+      var origen = ev.target;
+      var target = origen && origen.closest ? origen.closest('a[href], button, [role="button"], .eb-card') : null;
+      if (!target) { ultimoHoverEl = null; return; }
+      if (esSiguienteOAnterior(target, 'hover')) return;
+
+      var ahora = Date.now();
+      // Evita disparar hover justo al hacer clic/seleccionar
+      if (ahora - ultimoClickTs < 250) return;
+      // Un solo sonido por elemento mientras el mouse siga encima; y no en barridos rapidos
+      if (target === ultimoHoverEl || (ahora - ultimoHoverTs) < 120) return;
+
+      ultimoHoverEl = target;
+      ultimoHoverTs = ahora;
+
+      reproducirExclusivo('hover');
+    }, true);
+
+    // 2. Solo selección (click): corta el hover y reproduce seleccion_de_mono_kof.wav
+    document.addEventListener('click', function(ev) {
+      asegurarBuffers();
+      if (esSiguienteOAnterior(ev.target, 'click')) return;
+      ultimoClickTs = Date.now();
+      reproducirExclusivo('seleccion');
+      retrasarEnlace(ev);
+    }, true);
+
+    // Si el clic abre otra pagina, espera a que termine el sonido para que no se corte
+    function retrasarEnlace(ev) {
+      var a = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
+      if (!a || ev.defaultPrevented) return;
+      if (ev.button !== 0 || ev.ctrlKey || ev.metaKey || ev.shiftKey || ev.altKey) return;
+      var href = a.getAttribute('href');
+      if (!href || href.charAt(0) === '#' || /^(javascript|mailto|tel):/i.test(href)) return;
+      if ((a.target && a.target !== '_self') || a.hasAttribute('download')) return;
+      var dur = bufSeleccion ? bufSeleccion.duration : 0;
+      if (!fuenteActiva || !dur) return; // no esta sonando: navegar normal
+      ev.preventDefault();
+      var destino = a.href;
+      setTimeout(function() { window.location.href = destino; }, Math.min(dur, 2) * 1000 + 50);
+    }
+
+    // 3. Si el usuario arrastra y selecciona texto sin haber hecho clic simple
+    document.addEventListener('mouseup', function(ev) {
+      asegurarBuffers();
+      if (esSiguienteOAnterior(ev.target, 'click')) return;
+      var ahora = Date.now();
+      if (ahora - ultimoClickTs < 120) return;
+      var sel = window.getSelection ? String(window.getSelection()).trim() : '';
+      if (sel.length > 0) {
+        ultimoClickTs = ahora;
+        reproducirExclusivo('seleccion');
+      }
+    }, true);
+  })();
+  //]]>
+  </script>
+  
+  <!-- REPRODUCTOR PLAYLIST YOUTUBE EN VENTANA APARTE -->
+  <div class='eb-yt-box'>
+    <button class='eb-yt-toggle' id='eb-yt-btn' type='button'>&#9835; Música</button>
+    <button class='eb-yt-toggle' id='eb-snd-btn' type='button'>🔊 Sonidos</button>
+  </div>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var sb = document.getElementById('eb-snd-btn');
+    if (sb) {
+      var pintarSonidos = function() {
+        var on = window.ebSonidoActivo !== false;
+        sb.innerHTML = (on ? '&#128266; ' : '&#128263; ') + 'Sonidos';
+        sb.style.opacity = on ? '1' : '0.55';
+        sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      sb.onclick = function() {
+        window.ebSonidoActivo = !(window.ebSonidoActivo !== false);
+        try { localStorage.setItem('eb-sonidos', window.ebSonidoActivo ? 'on' : 'off'); } catch (e) {}
+        pintarSonidos();
+      };
+      pintarSonidos();
+    }
+    var btn = document.getElementById('eb-yt-btn');
+    if (btn) {
+      btn.onclick = function() {
+        window.open(
+          'https://youtube.com/playlist?list=PLJHgcTQKhfPY&si=VK0gkvhacfIMEZNi',
+          'expboosters_musica',
+          'width=360,height=240,resizable=yes,scrollbars=yes'
+        );
+      };
+    }
+  })();
+  //]]>
+  </script>
+</body>
+</html>
