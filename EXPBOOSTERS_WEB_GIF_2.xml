@@ -341,19 +341,67 @@ html {
       object-fit: contain;
       display: block;
     }
-    /* PANTALLA COMPLETA = modo tira (como el lector movil de Minus): solo imagenes + 2 botones */
-    .eb-strip, .eb-fsbar { display: none; }
-    .eb-reader:fullscreen,
-    .eb-reader:-webkit-full-screen {
+    /* PANTALLA COMPLETA — escritorio: pagina por pagina con zoom/pan (copiado del lector de Minus).
+       screen = scroll vertical, frame = recorta, canvas = translate + scale */
+    .eb-frame, .eb-canvas { display: contents; }
+    .eb-zoom, .eb-strip, .eb-fsbar { display: none; }
+    .eb-reader:fullscreen .eb-screen,
+    .eb-reader:-webkit-full-screen .eb-screen {
+      min-height: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      align-items: flex-start;
+      scrollbar-width: thin;
+    }
+    .eb-reader:fullscreen .eb-screen.eb-zoomed,
+    .eb-reader:-webkit-full-screen .eb-screen.eb-zoomed { cursor: grab; user-select: none; touch-action: none; }
+    .eb-reader:fullscreen .eb-frame,
+    .eb-reader:-webkit-full-screen .eb-frame {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    .eb-reader:fullscreen .eb-canvas,
+    .eb-reader:-webkit-full-screen .eb-canvas {
+      display: block;
+      transform-origin: center;
+      will-change: transform;
+    }
+    .eb-reader:fullscreen .eb-screen img,
+    .eb-reader:-webkit-full-screen .eb-screen img {
+      width: 100%;
+      max-width: 100%;
+      max-height: none;
+      pointer-events: none;
+      user-select: none;
+      -webkit-user-drag: none;
+    }
+    .eb-reader:fullscreen .eb-zoom,
+    .eb-reader:-webkit-full-screen .eb-zoom {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--color-oro);
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .eb-zoom input { min-width: 90px; accent-color: var(--color-oro); cursor: pointer; }
+    .eb-zoom strong { color: #ffffff; min-width: 38px; }
+
+    /* PANTALLA COMPLETA — movil: tira vertical con todas las imagenes + 2 botones */
+    .eb-reader.eb-tira:fullscreen,
+    .eb-reader.eb-tira:-webkit-full-screen {
       padding: 0;
       background: #000000;
     }
-    .eb-reader:fullscreen .eb-screen,
-    .eb-reader:fullscreen .eb-bar,
-    .eb-reader:-webkit-full-screen .eb-screen,
-    .eb-reader:-webkit-full-screen .eb-bar { display: none; }
-    .eb-reader:fullscreen .eb-strip,
-    .eb-reader:-webkit-full-screen .eb-strip {
+    .eb-reader.eb-tira:fullscreen .eb-screen,
+    .eb-reader.eb-tira:fullscreen .eb-bar,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-screen,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-bar { display: none; }
+    .eb-reader.eb-tira:fullscreen .eb-strip,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-strip {
       display: block;
       flex: 1;
       min-height: 0;
@@ -370,8 +418,8 @@ html {
       height: auto;
       margin: 0 auto;
     }
-    .eb-reader:fullscreen .eb-fsbar,
-    .eb-reader:-webkit-full-screen .eb-fsbar {
+    .eb-reader.eb-tira:fullscreen .eb-fsbar,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar {
       display: flex;
       justify-content: center;
       gap: 8px;
@@ -2385,8 +2433,13 @@ html {
       });
     }
 
-    // 4. Visor de paginas (normal) + pantalla completa en modo tira (todas las imagenes, scroll vertical)
+    // 4. Visor de paginas (normal) + pantalla completa:
+    //    escritorio = pagina por pagina con zoom/pan (como Minus), movil = tira vertical (como Minus movil)
     var urlActual = window.location.pathname;
+
+    function esMovil() {
+      return (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 850;
+    }
 
     function capituloSiguiente() {
       var orden = capitulosActuales.slice().sort(function(a, b) {
@@ -2419,12 +2472,19 @@ html {
         var box = document.createElement('div');
         box.className = 'eb-reader';
 
+        // scr (scroll) > frame (recorta) > canvas (zoom/pan) > pic  — igual que Minus
         var scr = document.createElement('div');
         scr.className = 'eb-screen';
-
+        var frame = document.createElement('div');
+        frame.className = 'eb-frame';
+        var canvas = document.createElement('div');
+        canvas.className = 'eb-canvas';
         var pic = document.createElement('img');
         pic.src = paginas[0];
-        scr.appendChild(pic);
+        pic.draggable = false;
+        canvas.appendChild(pic);
+        frame.appendChild(canvas);
+        scr.appendChild(frame);
 
         var bar = document.createElement('div');
         bar.className = 'eb-bar';
@@ -2447,7 +2507,7 @@ html {
 
         var bFull = document.createElement('button');
         bFull.type = 'button';
-        bFull.className = 'eb-rbtn';
+        bFull.className = 'eb-rbtn eb-nosound';
         bFull.innerHTML = 'Pantalla completa';
 
         if (paginas.length > 1) {
@@ -2456,10 +2516,31 @@ html {
         }
         grp.appendChild(bFull);
 
+        // Zoom 100%-250% (solo visible en pantalla completa de escritorio)
+        var ZMIN = 100, ZMAX = 250, ZSTEP = 10;
+        var zoomBox = document.createElement('div');
+        zoomBox.className = 'eb-zoom';
+        var zLabel = document.createElement('span');
+        zLabel.textContent = 'ZOOM';
+        var zRange = document.createElement('input');
+        zRange.type = 'range';
+        zRange.min = ZMIN; zRange.max = ZMAX; zRange.step = ZSTEP; zRange.value = ZMIN;
+        var zPct = document.createElement('strong');
+        var zReset = document.createElement('button');
+        zReset.type = 'button';
+        zReset.className = 'eb-rbtn';
+        zReset.title = 'Restablecer zoom';
+        zReset.innerHTML = '&#8634;';
+        zoomBox.appendChild(zLabel);
+        zoomBox.appendChild(zRange);
+        zoomBox.appendChild(zPct);
+        zoomBox.appendChild(zReset);
+
         bar.appendChild(cnt);
+        bar.appendChild(zoomBox);
         bar.appendChild(grp);
 
-        // Modo tira (solo visible en pantalla completa): imagenes + 2 botones
+        // Modo tira (solo movil en pantalla completa): imagenes + 2 botones
         var tira = document.createElement('div');
         tira.className = 'eb-strip';
         tira.tabIndex = -1;
@@ -2482,6 +2563,62 @@ html {
         box.appendChild(tira);
         box.appendChild(fsBar);
 
+        // ---- zoom / pan (escritorio) ----
+        var zoom = ZMIN, panX = 0, panY = 0, panning = false, lastX = 0, lastY = 0, panId = null;
+
+        function limitarPan(x, y) {
+          if (zoom <= ZMIN) return { x: 0, y: 0 };
+          var sc = zoom / 100;
+          var maxX = Math.max(0, (pic.offsetWidth * sc - frame.clientWidth) / 2);
+          var maxY = Math.max(0, (pic.offsetHeight * sc - frame.clientHeight) / 2);
+          return { x: Math.min(maxX, Math.max(-maxX, x)), y: Math.min(maxY, Math.max(-maxY, y)) };
+        }
+        function aplicarZoom() {
+          canvas.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + (zoom / 100) + ')';
+          zRange.value = zoom;
+          zPct.textContent = zoom + '%';
+          zReset.disabled = (zoom <= ZMIN);
+          scr.className = 'eb-screen' + (zoom > ZMIN ? ' eb-zoomed' : '');
+        }
+        function setZoom(v) {
+          zoom = Math.min(ZMAX, Math.max(ZMIN, v));
+          var p = limitarPan(panX, panY);
+          panX = p.x; panY = p.y;
+          aplicarZoom();
+        }
+        zRange.oninput = function() { setZoom(parseInt(zRange.value, 10)); };
+        zReset.onclick = function() { setZoom(ZMIN); };
+
+        // Arrastrar con zoom; el sobrante vertical pasa al scroll
+        scr.addEventListener('pointerdown', function(e) {
+          if (zoom <= ZMIN) return;
+          panning = true; panId = e.pointerId; lastX = e.clientX; lastY = e.clientY;
+          try { scr.setPointerCapture(panId); } catch (err) {}
+          e.preventDefault();
+        });
+        scr.addEventListener('pointermove', function(e) {
+          if (!panning) return;
+          var wantY = panY + (e.clientY - lastY);
+          var p = limitarPan(panX + (e.clientX - lastX), wantY);
+          scr.scrollTop -= (wantY - p.y);
+          panX = p.x; panY = p.y;
+          lastX = e.clientX; lastY = e.clientY;
+          aplicarZoom();
+          e.preventDefault();
+        });
+        function soltar() {
+          if (!panning) return;
+          try { scr.releasePointerCapture(panId); } catch (err) {}
+          panning = false; panId = null;
+          var p = limitarPan(panX, panY);
+          panX = p.x; panY = p.y;
+          aplicarZoom();
+        }
+        scr.addEventListener('pointerup', soltar);
+        scr.addEventListener('pointercancel', soltar);
+        scr.addEventListener('pointerleave', soltar);
+
+        // ---- modo tira (movil) ----
         function llenarTira(lista) {
           tira.innerHTML = '';
           for (var n = 0; n < lista.length; n++) {
@@ -2523,14 +2660,18 @@ html {
             .catch(function() { window.location.href = sig.url; });
         };
 
-        bSalir.onclick = function() {
+        function salirFS() {
           if (document.exitFullscreen) document.exitFullscreen();
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-        };
+        }
+        bSalir.onclick = salirFS;
 
+        // ---- paginas (visor normal y pantalla completa de escritorio) ----
         var idx = 0;
         function update() {
           pic.src = paginas[idx];
+          panX = 0; panY = 0; scr.scrollTop = 0;
+          aplicarZoom();
           cnt.innerHTML = paginas.length > 1 ? ('PÁGINA ' + (idx + 1) + ' / ' + paginas.length) : 'PÁGINA ÚNICA';
           bPrev.disabled = (idx === 0);
           bNext.disabled = (idx === paginas.length - 1);
@@ -2540,16 +2681,48 @@ html {
         bNext.onclick = function() { if (idx < paginas.length - 1) { idx++; update(); } };
         bFull.onclick = function() {
           var fs = document.fullscreenElement || document.webkitFullscreenElement;
-          if (!fs) {
+          if (fs) { salirFS(); return; }
+          var movil = esMovil();
+          box.classList.toggle('eb-tira', movil);
+          if (movil) {
             urlActual = window.location.pathname;
             llenarTira(paginas);
             actualizarBotonCap();
-            var p = box.requestFullscreen ? box.requestFullscreen() : (box.webkitRequestFullscreen && box.webkitRequestFullscreen());
-            if (p && p.then) p.then(function() { tira.focus(); }, function() {});
-          } else {
-            bSalir.onclick();
           }
+          var p = box.requestFullscreen ? box.requestFullscreen() : (box.webkitRequestFullscreen && box.webkitRequestFullscreen());
+          if (p && p.then) p.then(function() { if (movil) tira.focus(); }, function() {});
         };
+
+        function esPantallaCompleta() {
+          return (document.fullscreenElement || document.webkitFullscreenElement) === box;
+        }
+
+        // Teclado en pantalla completa de escritorio: <- / -> cambian de pagina, arriba/abajo scroll
+        document.addEventListener('keydown', function(e) {
+          if (!esPantallaCompleta() || box.classList.contains('eb-tira')) return;
+          var t = e.target, tag = t && t.tagName ? t.tagName.toLowerCase() : '';
+          var escribiendo = tag === 'textarea' || tag === 'select' || (t && t.isContentEditable) ||
+            (tag === 'input' && t.type !== 'range');
+          if (escribiendo) return;
+          if (e.key === 'ArrowRight') {
+            e.preventDefault();
+            if (idx < paginas.length - 1) { idx++; update(); }
+          } else if (e.key === 'ArrowLeft') {
+            e.preventDefault();
+            if (idx > 0) { idx--; update(); }
+          } else if (e.key === 'ArrowDown') {
+            e.preventDefault();
+            scr.scrollBy(0, Math.round(scr.clientHeight * 0.2));
+          } else if (e.key === 'ArrowUp') {
+            e.preventDefault();
+            scr.scrollBy(0, -Math.round(scr.clientHeight * 0.2));
+          }
+        });
+
+        // Al salir de pantalla completa, zoom de vuelta a 100%
+        function alCambiarFS() { if (!esPantallaCompleta() && zoom !== ZMIN) setZoom(ZMIN); }
+        document.addEventListener('fullscreenchange', alCambiarFS);
+        document.addEventListener('webkitfullscreenchange', alCambiarFS);
 
         update();
         cuerpo.innerHTML = '';
