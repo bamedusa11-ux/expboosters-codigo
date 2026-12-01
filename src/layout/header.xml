@@ -1,0 +1,93 @@
+<body>
+  <header class='eb-top'>
+    <div class='eb-top-in'>
+      <b:section id='header-sec' maxwidgets='1' showaddelement='yes'>
+        <b:widget id='Header1' locked='false' title='expboosters/manga (cabecera)' type='Header' visible='true'>
+          <b:widget-settings>
+            <b:widget-setting name='displayUrl'>https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgmwjV4SQHHIvisso61gP_muaoaH4DGt26gsWQ_N0B2xXUSHDGhg_Lox9QtomxJKdiRqxIoytevuLunKdepX2cwR6hb_fHR4ByVx6uhozLGudbdNRvGpO95KbxjHXy6ZDPNT7VcmoPEEzZ4e2Y2H62UsvUZe0Xu3Bno3KMQ9WED1HGEEJZ1qRCqou07ZQ/s3590/expboosters%20logo.png</b:widget-setting>
+            <b:widget-setting name='displayHeight'>1038</b:widget-setting>
+            <b:widget-setting name='sectionWidth'>-1</b:widget-setting>
+            <b:widget-setting name='useImage'>true</b:widget-setting>
+            <b:widget-setting name='shrinkToFit'>true</b:widget-setting>
+            <b:widget-setting name='imagePlacement'>REPLACE</b:widget-setting>
+            <b:widget-setting name='displayWidth'>3590</b:widget-setting>
+          </b:widget-settings>
+          <b:includable id='main' var='this'>
+    <div class='header-widget'>
+      <b:include cond='data:imagePlacement in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='image'/>
+      <b:include cond='data:imagePlacement not in {&quot;REPLACE&quot;, &quot;BEFORE_DESCRIPTION&quot;}' name='title'/>
+      <b:include cond='data:imagePlacement != &quot;REPLACE&quot;' name='description'/>
+      <b:include cond='data:shrinkToFit and data:imagePlacement != &quot;BEHIND&quot;' name='shrinkToFitStyle'/>
+    </div>
+    <b:include cond='data:imagePlacement == &quot;BEHIND&quot;' name='behindImageStyle'/>
+  </b:includable>
+          <b:includable id='behindImageStyle'>
+    <b:if cond='data:sourceUrl'>
+      <b:include cond='data:this.image' data='{                    image: data:this.image,                    selector: &quot;.header-widget&quot;                  }' name='responsiveImageStyle'/>
+      <b:with value='data:shrinkToFit ? &quot;100%&quot; : &quot;cover&quot;' var='backgroundSize'>
+      <style type='text/css'>
+        .header-widget {
+          background-position: <data:blog.locale.languageAlignment/>;
+          background-repeat: no-repeat;
+          background-size: <data:backgroundSize/>;
+        }
+      </style>
+      </b:with>
+    </b:if>
+  </b:includable>
+          <b:includable id='description'>
+    <p>
+      <data:this.description/>
+    </p>
+  </b:includable>
+          <b:includable id='image'>
+    <a class='header-image-wrapper' expr:href='data:blog.homepageUrl'>
+      <b:with value='data:shrinkToFit ? &quot;header-widget-img-shrink-to-fit&quot;: &quot;&quot;' var='imageClass'>
+      <b:include data='{                                                 image: data:image,                                                 imageClass: data:imageClass,                                                 altText: data:blog.title.escaped,                                                 originalWidth: data:width,                                                 originalHeight: data:height                                               }' name='responsiveImage'/>
+      </b:with>
+    </a>
+  </b:includable>
+          <b:includable id='shrinkToFitStyle'>
+    <style type='text/css'>
+      .header-widget-img-shrink-to-fit {
+        max-width: 100%;
+        height: auto;
+        object-fit: scale-down;
+      }
+    </style>
+  </b:includable>
+          <b:includable id='title'>
+    <h1>
+      <b:tag cond='data:view.url != data:blog.homepageUrl' expr:href='data:blog.homepageUrl' name='a'>
+        <data:title/>
+      </b:tag>
+    </h1>
+  </b:includable>
+        </b:widget>
+      </b:section>
+
+      <nav class='eb-menu'>
+        <a class='eb-menu-btn' href='#' id='eb-link-cap'>Capítulos</a>
+        <a class='eb-menu-btn' href='#' id='eb-link-gal'>Galería de Arte</a>
+        <a class='eb-menu-btn' href='#' id='eb-link-ext'>Extras</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class='eb-container'>
+    <!-- CARRUSEL DE CAPITULOS -->
+    <div class='eb-box'>
+      <div class='eb-box-head'>
+        <span class='eb-box-title'>Selección de Capítulos</span>
+        <span>
+          <button class='eb-nav-arrow' id='eb-btn-prev' type='button'>&#9664;</button>
+          <button class='eb-nav-arrow' id='eb-btn-next' type='button'>&#9654;</button>
+        </span>
+      </div>
+      <div class='eb-track' id='eb-carousel'>
+        <span style='color:#9bc5d6;font-size:13px;'>Buscando capítulos...</span>
+      </div>
+    </div>
+
+    <div class='eb-layout'>
+      <main>
