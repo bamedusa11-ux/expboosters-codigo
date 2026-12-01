@@ -80,8 +80,8 @@
       <div class='eb-box-head'>
         <span class='eb-box-title'>Selección de Capítulos</span>
         <span>
-          <button class='eb-nav-arrow' id='eb-btn-prev' type='button'>&#9664;</button>
-          <button class='eb-nav-arrow' id='eb-btn-next' type='button'>&#9654;</button>
+          <button class='eb-nav-arrow eb-nosound' id='eb-btn-prev' type='button'>&#9664;</button>
+          <button class='eb-nav-arrow eb-nosound' id='eb-btn-next' type='button'>&#9654;</button>
         </span>
       </div>
       <div class='eb-track' id='eb-carousel'>

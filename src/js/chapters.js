@@ -194,7 +194,19 @@
       });
     }
 
-    // 4. Visor de paginas en carrusel + pantalla completa
+    // 4. Visor de paginas (normal) + pantalla completa en modo tira (todas las imagenes, scroll vertical)
+    var urlActual = window.location.pathname;
+
+    function capituloSiguiente() {
+      var orden = capitulosActuales.slice().sort(function(a, b) {
+        return a.num !== b.num ? a.num - b.num : a.titulo.localeCompare(b.titulo);
+      });
+      for (var k = 0; k < orden.length; k++) {
+        if (new URL(orden[k].url, window.location.href).pathname === urlActual) return orden[k + 1] || null;
+      }
+      return null;
+    }
+
     function iniciarVisor() {
       var cuerpos = document.querySelectorAll('.post-body');
       for (var i = 0; i < cuerpos.length; i++) {
@@ -234,12 +246,12 @@
 
         var bPrev = document.createElement('button');
         bPrev.type = 'button';
-        bPrev.className = 'eb-rbtn';
+        bPrev.className = 'eb-rbtn eb-nosound';
         bPrev.innerHTML = 'Anterior';
 
         var bNext = document.createElement('button');
         bNext.type = 'button';
-        bNext.className = 'eb-rbtn';
+        bNext.className = 'eb-rbtn eb-nosound';
         bNext.innerHTML = 'Siguiente';
 
         var bFull = document.createElement('button');
@@ -255,8 +267,75 @@
 
         bar.appendChild(cnt);
         bar.appendChild(grp);
+
+        // Modo tira (solo visible en pantalla completa): imagenes + 2 botones
+        var tira = document.createElement('div');
+        tira.className = 'eb-strip';
+        tira.tabIndex = -1;
+
+        var fsBar = document.createElement('div');
+        fsBar.className = 'eb-fsbar';
+        var bCap = document.createElement('button');
+        bCap.type = 'button';
+        bCap.className = 'eb-rbtn';
+        bCap.innerHTML = 'Siguiente capítulo';
+        var bSalir = document.createElement('button');
+        bSalir.type = 'button';
+        bSalir.className = 'eb-rbtn';
+        bSalir.innerHTML = 'Salir de pantalla completa';
+        fsBar.appendChild(bCap);
+        fsBar.appendChild(bSalir);
+
         box.appendChild(scr);
         box.appendChild(bar);
+        box.appendChild(tira);
+        box.appendChild(fsBar);
+
+        function llenarTira(lista) {
+          tira.innerHTML = '';
+          for (var n = 0; n < lista.length; n++) {
+            var im = document.createElement('img');
+            im.src = lista[n];
+            im.alt = 'Página ' + (n + 1);
+            tira.appendChild(im);
+          }
+          tira.scrollTop = 0;
+        }
+
+        function actualizarBotonCap() {
+          var sig = capituloSiguiente();
+          bCap.disabled = !sig;
+          bCap.innerHTML = sig ? 'Siguiente capítulo' : 'Último capítulo';
+        }
+
+        // Cambia de capitulo sin salir de pantalla completa (si falla, navega normal)
+        bCap.onclick = function() {
+          var sig = capituloSiguiente();
+          if (!sig) return;
+          var destino = new URL(sig.url, window.location.href);
+          bCap.disabled = true;
+          fetch(destino.pathname + destino.search)
+            .then(function(r) { return r.text(); })
+            .then(function(txt) {
+              var doc = new DOMParser().parseFromString(txt, 'text/html');
+              var nuevas = [];
+              var im2 = doc.querySelectorAll('.post-body img');
+              for (var m = 0; m < im2.length; m++) {
+                var u = im2[m].getAttribute('src');
+                if (u) nuevas.push(u);
+              }
+              if (!nuevas.length) throw new Error('sin imagenes');
+              urlActual = destino.pathname;
+              llenarTira(nuevas);
+              actualizarBotonCap();
+            })
+            .catch(function() { window.location.href = sig.url; });
+        };
+
+        bSalir.onclick = function() {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        };
 
         var idx = 0;
         function update() {
@@ -271,11 +350,13 @@
         bFull.onclick = function() {
           var fs = document.fullscreenElement || document.webkitFullscreenElement;
           if (!fs) {
-            if (box.requestFullscreen) box.requestFullscreen();
-            else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+            urlActual = window.location.pathname;
+            llenarTira(paginas);
+            actualizarBotonCap();
+            var p = box.requestFullscreen ? box.requestFullscreen() : (box.webkitRequestFullscreen && box.webkitRequestFullscreen());
+            if (p && p.then) p.then(function() { tira.focus(); }, function() {});
           } else {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            bSalir.onclick();
           }
         };
 

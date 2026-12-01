@@ -49,6 +49,7 @@
   }
 
   document.addEventListener('click', function(ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('.eb-nosound')) return; // Anterior/Siguiente sin sonido
     var enlace = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (enlace && enlace.getAttribute('href') && enlace.getAttribute('href') !== '#') {
       return;

@@ -341,9 +341,43 @@ html {
       object-fit: contain;
       display: block;
     }
-    .eb-reader:fullscreen .eb-screen img,
-    .eb-reader:-webkit-full-screen .eb-screen img {
-      max-height: 85vh;
+    /* PANTALLA COMPLETA = modo tira (como el lector movil de Minus): solo imagenes + 2 botones */
+    .eb-strip, .eb-fsbar { display: none; }
+    .eb-reader:fullscreen,
+    .eb-reader:-webkit-full-screen {
+      padding: 0;
+      background: #000000;
+    }
+    .eb-reader:fullscreen .eb-screen,
+    .eb-reader:fullscreen .eb-bar,
+    .eb-reader:-webkit-full-screen .eb-screen,
+    .eb-reader:-webkit-full-screen .eb-bar { display: none; }
+    .eb-reader:fullscreen .eb-strip,
+    .eb-reader:-webkit-full-screen .eb-strip {
+      display: block;
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      outline: none;
+      text-align: center;
+      scrollbar-width: thin;
+    }
+    .eb-strip img {
+      display: block;
+      width: 100%;
+      max-width: 820px;
+      height: auto;
+      margin: 0 auto;
+    }
+    .eb-reader:fullscreen .eb-fsbar,
+    .eb-reader:-webkit-full-screen .eb-fsbar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 8px;
+      background: #001722;
     }
     .eb-bar {
       display: flex;
@@ -544,8 +578,8 @@ html {
       <div class='eb-box-head'>
         <span class='eb-box-title'>Selección de Capítulos</span>
         <span>
-          <button class='eb-nav-arrow' id='eb-btn-prev' type='button'>&#9664;</button>
-          <button class='eb-nav-arrow' id='eb-btn-next' type='button'>&#9654;</button>
+          <button class='eb-nav-arrow eb-nosound' id='eb-btn-prev' type='button'>&#9664;</button>
+          <button class='eb-nav-arrow eb-nosound' id='eb-btn-next' type='button'>&#9654;</button>
         </span>
       </div>
       <div class='eb-track' id='eb-carousel'>
@@ -2351,7 +2385,19 @@ html {
       });
     }
 
-    // 4. Visor de paginas en carrusel + pantalla completa
+    // 4. Visor de paginas (normal) + pantalla completa en modo tira (todas las imagenes, scroll vertical)
+    var urlActual = window.location.pathname;
+
+    function capituloSiguiente() {
+      var orden = capitulosActuales.slice().sort(function(a, b) {
+        return a.num !== b.num ? a.num - b.num : a.titulo.localeCompare(b.titulo);
+      });
+      for (var k = 0; k < orden.length; k++) {
+        if (new URL(orden[k].url, window.location.href).pathname === urlActual) return orden[k + 1] || null;
+      }
+      return null;
+    }
+
     function iniciarVisor() {
       var cuerpos = document.querySelectorAll('.post-body');
       for (var i = 0; i < cuerpos.length; i++) {
@@ -2391,12 +2437,12 @@ html {
 
         var bPrev = document.createElement('button');
         bPrev.type = 'button';
-        bPrev.className = 'eb-rbtn';
+        bPrev.className = 'eb-rbtn eb-nosound';
         bPrev.innerHTML = 'Anterior';
 
         var bNext = document.createElement('button');
         bNext.type = 'button';
-        bNext.className = 'eb-rbtn';
+        bNext.className = 'eb-rbtn eb-nosound';
         bNext.innerHTML = 'Siguiente';
 
         var bFull = document.createElement('button');
@@ -2412,8 +2458,75 @@ html {
 
         bar.appendChild(cnt);
         bar.appendChild(grp);
+
+        // Modo tira (solo visible en pantalla completa): imagenes + 2 botones
+        var tira = document.createElement('div');
+        tira.className = 'eb-strip';
+        tira.tabIndex = -1;
+
+        var fsBar = document.createElement('div');
+        fsBar.className = 'eb-fsbar';
+        var bCap = document.createElement('button');
+        bCap.type = 'button';
+        bCap.className = 'eb-rbtn';
+        bCap.innerHTML = 'Siguiente capítulo';
+        var bSalir = document.createElement('button');
+        bSalir.type = 'button';
+        bSalir.className = 'eb-rbtn';
+        bSalir.innerHTML = 'Salir de pantalla completa';
+        fsBar.appendChild(bCap);
+        fsBar.appendChild(bSalir);
+
         box.appendChild(scr);
         box.appendChild(bar);
+        box.appendChild(tira);
+        box.appendChild(fsBar);
+
+        function llenarTira(lista) {
+          tira.innerHTML = '';
+          for (var n = 0; n < lista.length; n++) {
+            var im = document.createElement('img');
+            im.src = lista[n];
+            im.alt = 'Página ' + (n + 1);
+            tira.appendChild(im);
+          }
+          tira.scrollTop = 0;
+        }
+
+        function actualizarBotonCap() {
+          var sig = capituloSiguiente();
+          bCap.disabled = !sig;
+          bCap.innerHTML = sig ? 'Siguiente capítulo' : 'Último capítulo';
+        }
+
+        // Cambia de capitulo sin salir de pantalla completa (si falla, navega normal)
+        bCap.onclick = function() {
+          var sig = capituloSiguiente();
+          if (!sig) return;
+          var destino = new URL(sig.url, window.location.href);
+          bCap.disabled = true;
+          fetch(destino.pathname + destino.search)
+            .then(function(r) { return r.text(); })
+            .then(function(txt) {
+              var doc = new DOMParser().parseFromString(txt, 'text/html');
+              var nuevas = [];
+              var im2 = doc.querySelectorAll('.post-body img');
+              for (var m = 0; m < im2.length; m++) {
+                var u = im2[m].getAttribute('src');
+                if (u) nuevas.push(u);
+              }
+              if (!nuevas.length) throw new Error('sin imagenes');
+              urlActual = destino.pathname;
+              llenarTira(nuevas);
+              actualizarBotonCap();
+            })
+            .catch(function() { window.location.href = sig.url; });
+        };
+
+        bSalir.onclick = function() {
+          if (document.exitFullscreen) document.exitFullscreen();
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        };
 
         var idx = 0;
         function update() {
@@ -2428,11 +2541,13 @@ html {
         bFull.onclick = function() {
           var fs = document.fullscreenElement || document.webkitFullscreenElement;
           if (!fs) {
-            if (box.requestFullscreen) box.requestFullscreen();
-            else if (box.webkitRequestFullscreen) box.webkitRequestFullscreen();
+            urlActual = window.location.pathname;
+            llenarTira(paginas);
+            actualizarBotonCap();
+            var p = box.requestFullscreen ? box.requestFullscreen() : (box.webkitRequestFullscreen && box.webkitRequestFullscreen());
+            if (p && p.then) p.then(function() { tira.focus(); }, function() {});
           } else {
-            if (document.exitFullscreen) document.exitFullscreen();
-            else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+            bSalir.onclick();
           }
         };
 
@@ -2517,6 +2632,7 @@ html {
   }
 
   document.addEventListener('click', function(ev) {
+    if (ev.target && ev.target.closest && ev.target.closest('.eb-nosound')) return; // Anterior/Siguiente sin sonido
     var enlace = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (enlace && enlace.getAttribute('href') && enlace.getAttribute('href') !== '#') {
       return;
@@ -2626,6 +2742,7 @@ html {
         ? el.closest('button, a, [role="button"], #eb-btn-prev, #eb-btn-next, .eb-rbtn')
         : el;
       var ref = objetivo || el;
+      if (el.closest && el.closest('.eb-nosound')) return true;
 
       var id = (ref.id || '').toLowerCase();
       if (id === 'eb-btn-prev' || id === 'eb-btn-next' || id.indexOf('prev') !== -1 || id.indexOf('next') !== -1) {

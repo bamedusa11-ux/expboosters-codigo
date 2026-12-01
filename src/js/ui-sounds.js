@@ -91,6 +91,7 @@
         ? el.closest('button, a, [role="button"], #eb-btn-prev, #eb-btn-next, .eb-rbtn')
         : el;
       var ref = objetivo || el;
+      if (el.closest && el.closest('.eb-nosound')) return true;
 
       var id = (ref.id || '').toLowerCase();
       if (id === 'eb-btn-prev' || id === 'eb-btn-next' || id.indexOf('prev') !== -1 || id.indexOf('next') !== -1) {
