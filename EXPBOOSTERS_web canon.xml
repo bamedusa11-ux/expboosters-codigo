@@ -760,7 +760,7 @@ html {
 
       <div class='eb-box eb-hero'>
         <img alt='ExpBoosters' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjKP1iRVldH26OhILR5ZPgroDa9CGXj7xrFkQM178YckhcvM8Ea5DOlJ-IdWyOjPiKGjOMPtzdvzprnFPz_eYuVhfON9syMU-LG3B_68VF-wf_60RpVUq_dm3lmmGCKZ10Rqy7i1yOuX64Xx2Uc79zPaX9w4qTRZ3HcCG0_HrpVxHNG06TaRvgRPMFi1w/s1600/expboosters%20logo.png' style='display: block; max-width: 100%; width: auto; max-height: 95px; margin: 0 auto;'/>
-        <p class='eb-subtitulo'>Manga &#9679; Batallas &#9679; Comunidad</p>
+        <p class='eb-subtitulo'>Cómic &#9679; Archivo de arte &#9679; Edición digital</p>
         <p class='eb-hero-texto'>Bienvenido al sitio oficial de ExpBoosters, donde podrás leer el cómic completo y explorar ilustraciones exclusivas del proyecto. Elige un capítulo del carrusel y empieza a leer.</p>
       </div>
 
@@ -771,8 +771,7 @@ html {
           <p>En este espacio se publican los capítulos del cómic junto con ilustraciones, diseños y material visual del proyecto a medida que la historia avanza.</p>
           <ul class='eb-datos'>
             <li><strong>Género</strong><span>Acción / Peleas</span></li>
-            <li><strong>Estado</strong><span>En publicación</span></li>
-            <li><strong>Capítulos</strong><span>06 y contando</span></li>
+            <li><strong>Demografía</strong><span>Kodomo</span></li>
             <li><strong>Desde</strong><span>2026</span></li>
           </ul>
         </div>
