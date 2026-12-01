@@ -318,8 +318,8 @@ html {
     }
     .eb-reader:fullscreen,
     .eb-reader:-webkit-full-screen {
-      background: #001722;
-      padding: 16px;
+      background: #000000;
+      padding: 0;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -348,20 +348,22 @@ html {
     .eb-reader:fullscreen .eb-screen,
     .eb-reader:-webkit-full-screen .eb-screen {
       min-height: 0;
-      overflow-x: hidden;
-      overflow-y: auto;
-      align-items: flex-start;
-      scrollbar-width: thin;
+      margin-bottom: 0;
+      overflow: hidden;
+      align-items: center;
+      justify-content: center;
+      background: #000000;
     }
+    .eb-reader:fullscreen .eb-bar,
+    .eb-reader:-webkit-full-screen .eb-bar { padding: 6px 12px; background: #001722; }
     .eb-reader:fullscreen .eb-screen.eb-zoomed,
     .eb-reader:-webkit-full-screen .eb-screen.eb-zoomed { cursor: grab; user-select: none; touch-action: none; }
     .eb-reader:fullscreen .eb-frame,
     .eb-reader:-webkit-full-screen .eb-frame {
       display: block;
-      width: 100%;
-      max-width: 820px;
+      width: fit-content;
+      max-width: none;
       overflow: hidden;
-      border-radius: 4px;
     }
     .eb-reader:fullscreen .eb-canvas,
     .eb-reader:-webkit-full-screen .eb-canvas {
@@ -371,8 +373,7 @@ html {
     }
     .eb-reader:fullscreen .eb-screen img,
     .eb-reader:-webkit-full-screen .eb-screen img {
-      width: 100%;
-      max-width: 100%;
+      max-width: none;
       max-height: none;
       pointer-events: none;
       user-select: none;
@@ -421,12 +422,20 @@ html {
     .eb-reader.eb-tira:fullscreen .eb-fsbar,
     .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar {
       display: flex;
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
       justify-content: center;
       gap: 8px;
       flex-wrap: wrap;
-      padding: 8px;
-      background: #001722;
+      padding: 10px 8px calc(10px + env(safe-area-inset-bottom, 0px));
+      background: rgba(0, 23, 34, 0.92);
+      transform: translateY(100%);
+      transition: transform 0.2s ease;
     }
+    .eb-reader.eb-tira:fullscreen .eb-fsbar.eb-visible,
+    .eb-reader.eb-tira:-webkit-full-screen .eb-fsbar.eb-visible { transform: none; }
     .eb-bar {
       display: flex;
       justify-content: space-between;
@@ -513,6 +522,8 @@ html {
 
     /* REPRODUCTOR YOUTUBE FLOTANTE */
     .eb-yt-box {
+      display: flex;
+      gap: 8px;
       position: fixed;
       bottom: 16px;
       right: 16px;
@@ -2573,6 +2584,21 @@ html {
           var maxY = Math.max(0, (pic.offsetHeight * sc - frame.clientHeight) / 2);
           return { x: Math.min(maxX, Math.max(-maxX, x)), y: Math.min(maxY, Math.max(-maxY, y)) };
         }
+        // Ajusta la pagina completa a la pantalla (sin deformar) en escritorio
+        function ajustar() {
+          if (!esPantallaCompleta() || box.classList.contains('eb-tira') || !pic.naturalWidth) {
+            pic.style.width = ''; pic.style.height = '';
+            return;
+          }
+          var aw = scr.clientWidth, ah = scr.clientHeight, r = pic.naturalWidth / pic.naturalHeight;
+          var w = Math.min(aw, ah * r);
+          pic.style.width = w + 'px';
+          pic.style.height = (w / r) + 'px';
+          setZoom(zoom);
+        }
+        pic.onload = ajustar;
+        window.addEventListener('resize', ajustar);
+
         function aplicarZoom() {
           canvas.style.transform = 'translate3d(' + panX + 'px,' + panY + 'px,0) scale(' + (zoom / 100) + ')';
           zRange.value = zoom;
@@ -2660,6 +2686,19 @@ html {
             .catch(function() { window.location.href = sig.url; });
         };
 
+        // Toque corto sobre la tira muestra/oculta los botones (como Minus)
+        var toque = null;
+        tira.addEventListener('pointerdown', function(e) {
+          toque = { x: e.clientX, y: e.clientY, t: Date.now() };
+        });
+        tira.addEventListener('pointerup', function(e) {
+          if (!toque) return;
+          var corto = Date.now() - toque.t < 500 && Math.hypot(e.clientX - toque.x, e.clientY - toque.y) < 10;
+          toque = null;
+          if (corto) fsBar.classList.toggle('eb-visible');
+        });
+        tira.addEventListener('pointercancel', function() { toque = null; });
+
         function salirFS() {
           if (document.exitFullscreen) document.exitFullscreen();
           else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
@@ -2684,6 +2723,7 @@ html {
           if (fs) { salirFS(); return; }
           var movil = esMovil();
           box.classList.toggle('eb-tira', movil);
+          fsBar.classList.remove('eb-visible');
           if (movil) {
             urlActual = window.location.pathname;
             llenarTira(paginas);
@@ -2720,7 +2760,11 @@ html {
         });
 
         // Al salir de pantalla completa, zoom de vuelta a 100%
-        function alCambiarFS() { if (!esPantallaCompleta() && zoom !== ZMIN) setZoom(ZMIN); }
+        function alCambiarFS() {
+          if (!esPantallaCompleta() && zoom !== ZMIN) setZoom(ZMIN);
+          ajustar();
+          setTimeout(ajustar, 150);
+        }
         document.addEventListener('fullscreenchange', alCambiarFS);
         document.addEventListener('webkitfullscreenchange', alCambiarFS);
 
@@ -2754,6 +2798,15 @@ html {
 
 <script type='text/javascript'>
 //<![CDATA[
+(function() {
+  // Interruptor global de sonidos (boton "Sonidos") + zonas siempre en silencio
+  try { window.ebSonidoActivo = localStorage.getItem('eb-sonidos') !== 'off'; } catch (e) { window.ebSonidoActivo = true; }
+  window.ebSinSonido = function(el) {
+    if (!window.ebSonidoActivo) return true;
+    if (document.fullscreenElement || document.webkitFullscreenElement) return true;
+    return !!(el && el.closest && el.closest('.eb-nosound, .eb-bar, .eb-fsbar, .eb-yt-box'));
+  };
+})();
 (function() {
   var AUDIO_URL = 'https://res.cloudinary.com/igbx4aum/video/upload/v1795984237/seleccion_de_mono_kof.wav';
   var GANANCIA = 0.15; // Sube o baja entre 0.05 y 1.0
@@ -2805,7 +2858,7 @@ html {
   }
 
   document.addEventListener('click', function(ev) {
-    if (ev.target && ev.target.closest && ev.target.closest('.eb-nosound')) return; // Anterior/Siguiente sin sonido
+    if (window.ebSinSonido(ev.target)) return;
     var enlace = ev.target && ev.target.closest ? ev.target.closest('a[href]') : null;
     if (enlace && enlace.getAttribute('href') && enlace.getAttribute('href') !== '#') {
       return;
@@ -2911,6 +2964,7 @@ html {
     // Excluye botones de "Siguiente" y "Anterior"
     function esSiguienteOAnterior(el) {
       if (!el || el.nodeType !== 1) return false;
+      if (window.ebSinSonido && window.ebSinSonido(el)) return true;
       var objetivo = el.closest
         ? el.closest('button, a, [role="button"], #eb-btn-prev, #eb-btn-next, .eb-rbtn')
         : el;
@@ -2981,11 +3035,27 @@ html {
   <!-- REPRODUCTOR PLAYLIST YOUTUBE EN VENTANA APARTE -->
   <div class='eb-yt-box'>
     <button class='eb-yt-toggle' id='eb-yt-btn' type='button'>&#9835; Música</button>
+    <button class='eb-yt-toggle' id='eb-snd-btn' type='button'>&#128266; Sonidos</button>
   </div>
 
   <script type='text/javascript'>
   //<![CDATA[
   (function() {
+    var sb = document.getElementById('eb-snd-btn');
+    if (sb) {
+      var pintarSonidos = function() {
+        var on = window.ebSonidoActivo !== false;
+        sb.innerHTML = (on ? '&#128266; ' : '&#128263; ') + 'Sonidos';
+        sb.style.opacity = on ? '1' : '0.55';
+        sb.setAttribute('aria-pressed', on ? 'true' : 'false');
+      };
+      sb.onclick = function() {
+        window.ebSonidoActivo = !(window.ebSonidoActivo !== false);
+        try { localStorage.setItem('eb-sonidos', window.ebSonidoActivo ? 'on' : 'off'); } catch (e) {}
+        pintarSonidos();
+      };
+      pintarSonidos();
+    }
     var btn = document.getElementById('eb-yt-btn');
     if (btn) {
       btn.onclick = function() {
